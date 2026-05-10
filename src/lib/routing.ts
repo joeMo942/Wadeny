@@ -346,8 +346,10 @@ function findRouteCore(
       const timeMins = isWalk ? getWalkingWeight(e.distance_km) : (metro ? 4 : (e.distance_km / speed) * 60 + boardingPenalty);
 
       let edgeCostEGP = 0;
-      if (!metro) {
-        edgeCostEGP = e.type === 'bus' ? getRoadFareEGP(e) : (e.cost_egp ?? 0);
+      if (isBus) {
+        edgeCostEGP = isNewBusBoarding ? getRoadFareEGP(e) : 0;
+      } else if (!metro) {
+        edgeCostEGP = e.cost_egp ?? 0;
       }
 
       let metroUsed: 0 | 1 = u.metroUsed;

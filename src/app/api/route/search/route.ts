@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { findRoute, findNodeByQuery, getAllStationNames } from '@/lib/routing';
+import { findRoute, findNodeByQuery, getAllStationNames, RouteResult } from '@/lib/routing';
 import { getWalkingRoutePolyline } from '@/lib/external_apis';
 
 const WALKING_ENABLED = true;

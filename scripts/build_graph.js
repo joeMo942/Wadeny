@@ -77,6 +77,43 @@ busEdges.forEach(e => {
 
 console.log(`After adding bus stops: ${uniqueNodes.length} total nodes`);
 
+// ── 2.5. BUILD INTERSECTION NODES FOR MID-ROUTE TRANSFERS ───────────
+const CELL_SIZE_INT = 0.005; // 500m grid for intersections
+const intersectionGrid = new Map();
+
+busEdges.forEach((e) => {
+  if (!e.path) return;
+  e.path.forEach((p) => {
+    const lng = p[0];
+    const lat = p[1];
+    const key = Math.floor(lat / CELL_SIZE_INT) + ',' + Math.floor(lng / CELL_SIZE_INT);
+    if (!intersectionGrid.has(key)) {
+      intersectionGrid.set(key, { routes: new Set(), lat, lng }); // store first point as representative coord
+    }
+    intersectionGrid.get(key).routes.add(e.name);
+  });
+});
+
+let transferNodeIdCounter = 1;
+const cellToTransferNode = new Map();
+
+for (const [key, cellData] of intersectionGrid.entries()) {
+  if (cellData.routes.size > 1) {
+    const tNode = {
+      id: `transfer_node_${transferNodeIdCounter}`,
+      name: `Transit Stop ${transferNodeIdCounter}`,
+      lat: cellData.lat,
+      lng: cellData.lng,
+      type: 'bus_stop',
+      project: 'bus_stop'
+    };
+    transferNodeIdCounter++;
+    uniqueNodes.push(tNode);
+    cellToTransferNode.set(key, tNode);
+  }
+}
+console.log(`Added ${transferNodeIdCounter - 1} mid-route transfer nodes at intersections.`);
+
 // ── 3. BUILD LOOKUP FOR FAST NAME→NODE ──────────────────────────────
 const nameToNode = new Map();
 uniqueNodes.forEach(n => {
@@ -86,35 +123,69 @@ uniqueNodes.forEach(n => {
 // ── 4. BUILD ADJACENCY EDGES ────────────────────────────────────────
 const adjacency = [];
 
-// 4a. BUS EDGES → direct origin→destination links
+// 4a. BUS EDGES → Segment by mid-route transfer nodes
 let busLinked = 0;
+let totalBusSegments = 0;
+
 busEdges.forEach(e => {
   const start = nameToNode.get(e.origin?.toLowerCase().trim());
   const end = nameToNode.get(e.destination?.toLowerCase().trim());
-  if (start && end && start.id !== end.id) {
-    // IMPORTANT: e.distance_km is the entire polyline length, NOT the direct distance.
-    // Recalculate the real crow-flies distance between the two endpoints.
-    const realDist = haversine(start.lat, start.lng, end.lat, end.lng);
-    adjacency.push({
-      from: start.id,
-      to: end.id,
-      type: 'bus',
-      name: e.name,
-      distance_km: realDist,
-      // Default pricing policy (can be refined later with explicit dataset fields):
-      // - bus: 13 EGP
-      // - minibus/microbus: 19 EGP
-      cost_egp: (typeof e.cost_egp === 'number' && !Number.isNaN(e.cost_egp))
+  if (start && end && start.id !== end.id && e.path && e.path.length > 0) {
+    const cost_egp = (typeof e.cost_egp === 'number' && !Number.isNaN(e.cost_egp))
         ? e.cost_egp
-        : ((e.name || '').toLowerCase().includes('minibus') || (e.name || '').toLowerCase().includes('microbus') ? 19 : 13),
-      // Keep path for rendering, but use real distance for time calc
-      path: e.path,
-      bbox: e.bbox
-    });
+        : ((e.name || '').toLowerCase().includes('minibus') || (e.name || '').toLowerCase().includes('microbus') ? 19 : 13);
+        
+    let lastNode = start;
+    let lastPathIdx = 0;
+    
+    for (let i = 0; i < e.path.length; i++) {
+      const p = e.path[i];
+      const key = Math.floor(p[1] / CELL_SIZE_INT) + ',' + Math.floor(p[0] / CELL_SIZE_INT);
+      const intersectionNode = cellToTransferNode.get(key);
+      
+      if (intersectionNode && intersectionNode.id !== lastNode.id) {
+        // Calculate distance to this transfer node
+        const realDist = haversine(lastNode.lat, lastNode.lng, intersectionNode.lat, intersectionNode.lng);
+        // Only segment if the distance is meaningful (e.g., > 50m) to avoid micro-segments
+        if (realDist > 0.05) {
+          const segmentPath = e.path.slice(lastPathIdx, i + 1);
+          adjacency.push({
+            from: lastNode.id,
+            to: intersectionNode.id,
+            type: 'bus',
+            name: e.name,
+            distance_km: realDist,
+            cost_egp,
+            path: segmentPath,
+            // bounding box approximation based on segment endpoints
+            bbox: [Math.min(lastNode.lat, intersectionNode.lat), Math.min(lastNode.lng, intersectionNode.lng), Math.max(lastNode.lat, intersectionNode.lat), Math.max(lastNode.lng, intersectionNode.lng)]
+          });
+          lastNode = intersectionNode;
+          lastPathIdx = i;
+          totalBusSegments++;
+        }
+      }
+    }
+    
+    // Connect remaining path to destination
+    const finalDist = haversine(lastNode.lat, lastNode.lng, end.lat, end.lng);
+    if (lastNode.id !== end.id) {
+      adjacency.push({
+        from: lastNode.id,
+        to: end.id,
+        type: 'bus',
+        name: e.name,
+        distance_km: finalDist,
+        cost_egp,
+        path: e.path.slice(lastPathIdx),
+        bbox: [Math.min(lastNode.lat, end.lat), Math.min(lastNode.lng, end.lng), Math.max(lastNode.lat, end.lat), Math.max(lastNode.lng, end.lng)]
+      });
+      totalBusSegments++;
+    }
     busLinked++;
   }
 });
-console.log(`Bus edges linked: ${busLinked}/${busEdges.length}`);
+console.log(`Bus edges linked: ${busLinked}/${busEdges.length} (Segmented into ${totalBusSegments} edges)`);
 
 // 4b. METRO EDGES → segment whole-line polylines into station-to-station links
 const metroRailEdgesAll = rawEdges.filter(e => {
