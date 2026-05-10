@@ -8,10 +8,16 @@
  *   - Fastest:  minimize travel time
  *   - Cheapest: minimize cost in EGP
  *   - Balanced: weighted combination
+ * 
+ * Features:
+ *   - "Sweat Factor" heuristic for walking edges
+ *   - Topological pruning (no consecutive walks)
+ *   - "Hail-and-Ride" dynamic bus boarding/alighting via Virtual Node Injection
+ *   - Multi-station radius discovery for entry/exit
  */
 
-import routingNodes from '@/data/routing_nodes.json';
-import routingEdges from '@/data/routing_edges.json';
+import fs from 'fs';
+import path from 'path';
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -31,6 +37,7 @@ export interface GraphEdge {
   distance_km: number;
   cost_egp: number | null;
   path: [number, number][];
+  bbox?: [number, number, number, number]; // [minLat, minLng, maxLat, maxLng]
 }
 
 export interface RouteOptions {
@@ -60,31 +67,100 @@ export interface RouteResult {
   summary: string[];
 }
 
-// ── Data ─────────────────────────────────────────────────────────────
+// ── Constants ────────────────────────────────────────────────────────
 
-const nodes: GraphNode[] = routingNodes as GraphNode[];
-const edges: GraphEdge[] = routingEdges as GraphEdge[];
+const SPEED: Record<string, number> = {
+  metro: 40,
+  rail: 50,
+  bus: 25, // Cairo bus/minibus average in traffic
+  walking: 5,
+};
 
-// Build lookup maps once
-const nodeById = new Map<string, GraphNode>();
+const GRAPH_WALKING_ENABLED = true;
+const MAX_STATION_SEARCH_RADIUS_KM = 1.5; // Max radius to find entry/exit stations
+const HAIL_AND_RIDE_RADIUS_KM = 1.0;      // Max walk to catch a bus en-route
+
+// ── Data Loading ─────────────────────────────────────────────────────
+
+let nodes: GraphNode[] = [];
+let edges: GraphEdge[] = [];
+
+try {
+  const nodesPath = path.join(process.cwd(), 'src', 'data', 'routing_nodes.json');
+  const edgesPath = path.join(process.cwd(), 'src', 'data', 'routing_edges.json');
+  
+  if (fs.existsSync(nodesPath)) {
+    nodes = JSON.parse(fs.readFileSync(nodesPath, 'utf8'));
+  }
+  if (fs.existsSync(edgesPath)) {
+    const rawEdges: GraphEdge[] = JSON.parse(fs.readFileSync(edgesPath, 'utf8'));
+    edges = rawEdges.map((e: GraphEdge) => {
+      let bbox = e.bbox;
+      if (!bbox && e.path && e.path.length > 0) {
+        const lats = e.path.map((p: [number, number]) => p[1]);
+        const lngs = e.path.map((p: [number, number]) => p[0]);
+        bbox = [Math.min(...lats), Math.min(...lngs), Math.max(...lats), Math.max(...lngs)];
+      }
+      return { ...e, bbox };
+    });
+  }
+} catch (err) {
+  console.error('[Wadeny] Failed to load graph data:', err);
+}
+
+const nodeByIdGlobal = new Map<string, GraphNode>();
 const nodeByNameLower = new Map<string, GraphNode>();
 nodes.forEach(n => {
-  nodeById.set(n.id, n);
-  // For duplicate names, first one wins (already deduplicated by build_graph)
+  nodeByIdGlobal.set(n.id, n);
   const key = n.name.toLowerCase().trim();
-  if (!nodeByNameLower.has(key)) {
-    nodeByNameLower.set(key, n);
+  if (!nodeByNameLower.has(key)) nodeByNameLower.set(key, n);
+});
+
+const adjGlobal = new Map<string, { to: string; edge: GraphEdge }[]>();
+nodes.forEach(n => adjGlobal.set(n.id, []));
+edges.forEach(e => {
+  if (e.from && adjGlobal.has(e.from)) {
+    adjGlobal.get(e.from)?.push({ to: e.to, edge: e });
   }
 });
 
-// Build adjacency list once
-const adj = new Map<string, { to: string; edge: GraphEdge }[]>();
-nodes.forEach(n => adj.set(n.id, []));
-edges.forEach(e => {
-  adj.get(e.from)?.push({ to: e.to, edge: e });
-});
+// ── Spatial Index Loading ────────────────────────────────────────────
+// Grid-based spatial index for O(1) bus route lookups during H&R injection
 
-console.log(`[Wadeny] Graph loaded: ${nodes.length} nodes, ${edges.length} edges`);
+const busEdgesGlobal = edges.filter(e => e.type === 'bus');
+
+interface SpatialIndex { cellSize: number; index: Record<string, number[]>; }
+let spatialIdx: SpatialIndex | null = null;
+try {
+  const siPath = path.join(process.cwd(), 'src', 'data', 'spatial_index.json');
+  if (fs.existsSync(siPath)) {
+    spatialIdx = JSON.parse(fs.readFileSync(siPath, 'utf8'));
+  }
+} catch { /* spatial index is optional, fall back to linear scan */ }
+
+/** Find bus edges near a coordinate using the spatial grid index. Falls back to bbox scan. */
+function findNearbyBusEdges(lat: number, lng: number): GraphEdge[] {
+  if (spatialIdx) {
+    const cellLat = Math.floor(lat / spatialIdx.cellSize);
+    const cellLng = Math.floor(lng / spatialIdx.cellSize);
+    const candidateIndices = new Set<number>();
+    // Check this cell + all 8 neighbors for safety
+    for (let dl = -1; dl <= 1; dl++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const key = `${cellLat + dl},${cellLng + dc}`;
+        const indices = spatialIdx.index[key];
+        if (indices) indices.forEach(i => candidateIndices.add(i));
+      }
+    }
+    return [...candidateIndices].map(i => busEdgesGlobal[i]).filter(Boolean);
+  }
+  // Fallback: linear scan with bbox filter
+  return busEdgesGlobal.filter(e => {
+    if (!e.bbox) return false;
+    const [minLat, minLng, maxLat, maxLng] = e.bbox;
+    return lat >= minLat - 0.01 && lat <= maxLat + 0.01 && lng >= minLng - 0.01 && lng <= maxLng + 0.01;
+  });
+}
 
 // ── Utilities ────────────────────────────────────────────────────────
 
@@ -99,329 +175,175 @@ export function haversine(lat1: number, lon1: number, lat2: number, lon2: number
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+function getWalkingWeight(distanceKm: number): number {
+  const timeMins = (distanceKm / SPEED.walking) * 60;
+  // Sweat Factor: 1.5x multiplier + 5-minute (300s) flat penalty
+  return (timeMins * 1.5) + 5;
+}
+
+function getRoadFareEGP(e: GraphEdge): number {
+  if (e.type !== 'bus') return 0;
+  const n = (e.name || '').toLowerCase();
+  const isMinibus = n.includes('minibus') || n.includes('microbus') || n.includes('mini bus') || n.includes('mini-bus');
+  return isMinibus ? 19 : 13;
+}
+
+function isMetroEdge(e: GraphEdge): boolean {
+  return e.type === 'metro' || (e.name || '').toLowerCase().includes('metro line');
+}
+
+function metroFareIncrement(prevEdges: number, nextEdges: number, metroUsedBefore: boolean): number {
+  const prevStations = prevEdges + 1;
+  const nextStations = nextEdges + 1;
+  let inc = 0;
+  if (!metroUsedBefore && nextEdges > 0) inc += 10;
+  if (prevStations <  10 && nextStations >= 10) inc += 2;
+  if (prevStations <  17 && nextStations >= 17) inc += 3;
+  if (prevStations <  24 && nextStations >= 24) inc += 5;
+  return inc;
+}
+
 function getMetroFare(edgesTraveled: number): number {
-  // Official Cairo Metro pricing tiers (single ticket, transfers free):
-  // The official fare is based on the number of stations, including the entry station.
-  // Number of stations = edges traveled + 1
   const stations = edgesTraveled + 1;
-  
-  //   1 –  9 stations → 10 EGP
-  //  10 – 16 stations → 12 EGP
-  //  17 – 23 stations → 15 EGP
-  //  24 – 39 stations → 20 EGP
   if (stations <=  9) return 10;
   if (stations <= 16) return 12;
   if (stations <= 23) return 15;
   if (stations <= 39) return 20;
-  // Theoretical: journey longer than 39 stations (not reachable in current network)
   return 20;
 }
 
-function metroFareIncrement(prevEdges: number, nextEdges: number, metroUsedBefore: boolean): number {
-  // Cairo Metro: one ticket covers the entire journey regardless of line changes.
-  // The fare is determined by TOTAL stations crossed (edges + 1). 
-  // To make this additive for Dijkstra, we charge incremental amounts each time a tier threshold is crossed:
-  //
-  //   Entry (first metro edge): +10 EGP base fare
-  //   Cross  9 →10 stations:    +2 EGP  (12 − 10)
-  //   Cross 16 →17 stations:    +3 EGP  (15 − 12)
-  //   Cross 23 →24 stations:    +5 EGP  (20 − 15)
-  //   Cross 39+ stations:        0 EGP  (flat ceiling reached)
-  
-  const prevStations = prevEdges + 1;
-  const nextStations = nextEdges + 1;
-  let inc = 0;
-  
-  if (!metroUsedBefore && nextEdges > 0)    inc += 10; // base entry fare
-  if (prevStations <  10 && nextStations >= 10)   inc +=  2; // tier 2
-  if (prevStations <  17 && nextStations >= 17)   inc +=  3; // tier 3
-  if (prevStations <  24 && nextStations >= 24)   inc +=  5; // tier 4
-  // no increment at 39 → flat ceiling already reached at 24
-  return inc;
-}
-
-// Average speeds (km/h) for travel time estimation
-const SPEED: Record<string, number> = {
-  metro: 40,
-  rail: 50,
-  bus: 25, // Cairo bus/minibus average in traffic
-  walking: 5,
-};
-
-// Allow pre-built metro↔bus / metro↔metro transfer walks that are baked into
-// routing_edges.json (generated by build_graph.js, all ≤800 m).
-// These are essential for multi-modal routing (e.g. Metro + Bus).
-const GRAPH_WALKING_ENABLED = true;
-
-// Dynamic free-walking segments from raw user coordinates (origin→first-stop,
-// last-stop→destination). Keep disabled until a walking-directions API is wired up.
-const FREE_WALKING_ENABLED = true;
-
-/**
- * Returns true if a walking edge exits the metro fare zone.
- *
- * Walking between any two "station" nodes (metro_stop / rail_stop) is INVALID
- * during routing because:
- *  - It represents physically exiting the metro gates
- *  - Re-entry requires a brand-new ticket (10 EGP minimum)
- *  - Genuine line transfers (Line 1 ↔ Line 3 at Nasser, etc.) are modelled
- *    by SHARED graph nodes with direct metro edges — no walk needed.
- *
- * Allowing this walk lets Dijkstra game the fare model by hopping off one
- * stop before a tier threshold and re-boarding at the next station for free
- * (e.g. Mar Girgis metro_stop → El Malek El Saleh rail_stop via 177 m walk,
- * then continuing on Line 1 metro edges from the rail_stop node).
- */
-function isMetroExitWalk(edge: GraphEdge): boolean {
+function isMetroExitWalk(edge: GraphEdge, nodeLookup: Map<string, GraphNode>): boolean {
   if (edge.type !== 'walking') return false;
-  const fromNode = nodeById.get(edge.from);
-  const toNode   = nodeById.get(edge.to);
+  const fromNode = nodeLookup.get(edge.from);
+  const toNode   = nodeLookup.get(edge.to);
   const stationTypes = new Set(['metro_stop', 'rail_stop']);
   return stationTypes.has(fromNode?.type ?? '') && stationTypes.has(toNode?.type ?? '');
 }
 
-function isMinibusEdge(e: GraphEdge): boolean {
-  // We currently don't have a first-class "minibus" type in the graph.
-  // Heuristic: infer from the edge name if provided.
-  const n = (e.name || '').toLowerCase();
-  return n.includes('minibus') || n.includes('microbus') || n.includes('mini bus') || n.includes('mini-bus');
+// ── Point-to-Polyline Projection ─────────────────────────────────────
+
+function projectPointToSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): { x: number, y: number, t: number } {
+  const dx = bx - ax;
+  const dy = by - ay;
+  if (dx === 0 && dy === 0) return { x: ax, y: ay, t: 0 };
+  let t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy);
+  t = Math.max(0, Math.min(1, t));
+  return { x: ax + t * dx, y: ay + t * dy, t };
 }
 
-function getRoadFareEGP(e: GraphEdge): number {
-  // User-provided pricing policy:
-  // - bus: 13 EGP
-  // - minibus: 19 EGP
-  if (e.type !== 'bus') return 0;
-  return isMinibusEdge(e) ? 19 : 13;
-}
-
-// Metro lines in our data can appear as either 'metro' or 'rail' type
-// with names like "Metro Line 1". This helper identifies them correctly.
-function isMetroEdge(e: GraphEdge): boolean {
-  return e.type === 'metro' || e.name.toLowerCase().includes('metro line');
-}
-
-// ── Hail-and-Ride: find the nearest point index on a polyline ─────────
-// path is [[lng, lat], ...]
-function nearestPathIdx(path: [number, number][], lat: number, lng: number): number {
-  let best = 0;
+function findClosestPointOnPolyline(lat: number, lng: number, path: [number, number][]): { lat: number, lng: number, index: number, dist: number } {
   let bestDist = Infinity;
-  for (let i = 0; i < path.length; i++) {
-    const d = haversine(lat, lng, path[i][1], path[i][0]);
-    if (d < bestDist) { bestDist = d; best = i; }
-  }
-  return best;
-}
+  let bestPoint = { lat: 0, lng: 0, index: 0 };
 
-// Compute total polyline length in km for a slice of a path
-function pathSliceKm(path: [number, number][], from: number, to: number): number {
-  let d = 0;
-  const start = Math.min(from, to);
-  const end   = Math.max(from, to);
-  for (let i = start; i < end; i++) {
-    d += haversine(path[i][1], path[i][0], path[i + 1][1], path[i + 1][0]);
-  }
-  return d;
-}
-
-/**
- * Hail-and-Ride bus boarding / alighting clipping.
- *
- * Egyptian buses, minibuses and microbuses allow passengers to board OR
- * alight at ANY point along the route — not just at the declared termini.
- *
- * After Dijkstra returns a route, this function:
- *  1. Finds the FIRST bus segment and clips its start to the point on the
- *     polyline closest to the user's real origin (if coords are known).
- *  2. Finds the LAST  bus segment and clips its end  to the point on the
- *     polyline closest to the user's real destination.
- *
- * Distance and travel-time are recalculated for the clipped slice.
- * Cost stays the same (flat fare per trip, not per km).
- */
-function applyHailAndRide(
-  segments: RouteSegment[],
-  originCoords:  { lat: number; lng: number } | undefined,
-  destCoords:    { lat: number; lng: number } | undefined,
-): void {
-  // ── Clip boarding point (first bus segment) ────────────────────────
-  if (originCoords) {
-    const firstBusIdx = segments.findIndex(s => s.type === 'bus');
-    if (firstBusIdx !== -1) {
-      const seg = segments[firstBusIdx];
-      const path = seg.path;
-      if (path && path.length >= 2) {
-        const boardIdx = nearestPathIdx(path, originCoords.lat, originCoords.lng);
-        // Only clip if the boarding point is meaningfully ahead of the terminus
-        // (more than 50 m saving)
-        const terminalDist = haversine(seg.from.lat, seg.from.lng, originCoords.lat, originCoords.lng);
-        const boardDist    = haversine(path[boardIdx][1], path[boardIdx][0], originCoords.lat, originCoords.lng);
-        if (boardIdx > 0 && terminalDist - boardDist > 0.05) {
-          // Shorten the path to start from the boarding point
-          const clippedPath = path.slice(boardIdx) as [number, number][];
-          const clippedKm   = pathSliceKm(path, boardIdx, path.length - 1);
-          const fullKm      = seg.distance_km > 0 ? seg.distance_km : 1;
-          const ratio       = clippedKm / fullKm;
-
-          seg.path         = clippedPath;
-          seg.distance_km  = Math.max(clippedKm, 0.1);
-          seg.time_mins    = seg.time_mins * ratio;
-          // Update virtual boarding node to reflect where user actually boards
-          seg.from = {
-            ...seg.from,
-            lat: clippedPath[0][1],
-            lng: clippedPath[0][0],
-            name: `${seg.from.name} (board en-route)`,
-          };
-        }
-      }
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    const proj = projectPointToSegment(lng, lat, a[0], a[1], b[0], b[1]);
+    const d = haversine(lat, lng, proj.y, proj.x);
+    if (d < bestDist) {
+      bestDist = d;
+      bestPoint = { lat: proj.y, lng: proj.x, index: i };
     }
   }
-
-  // ── Clip alighting point (last bus segment) ────────────────────────
-  if (destCoords) {
-    // Find the LAST bus segment
-    let lastBusIdx = -1;
-    for (let i = segments.length - 1; i >= 0; i--) {
-      if (segments[i].type === 'bus') { lastBusIdx = i; break; }
-    }
-    if (lastBusIdx !== -1) {
-      const seg = segments[lastBusIdx];
-      const path = seg.path;
-      if (path && path.length >= 2) {
-        const alightIdx = nearestPathIdx(path, destCoords.lat, destCoords.lng);
-        const terminalDist = haversine(seg.to.lat, seg.to.lng, destCoords.lat, destCoords.lng);
-        const alightDist   = haversine(path[alightIdx][1], path[alightIdx][0], destCoords.lat, destCoords.lng);
-        if (alightIdx < path.length - 1 && terminalDist - alightDist > 0.05) {
-          const clippedPath = path.slice(0, alightIdx + 1) as [number, number][];
-          const clippedKm   = pathSliceKm(path, 0, alightIdx);
-          const fullKm      = seg.distance_km > 0 ? seg.distance_km : 1;
-          const ratio       = clippedKm / fullKm;
-
-          seg.path         = clippedPath;
-          seg.distance_km  = Math.max(clippedKm, 0.1);
-          seg.time_mins    = seg.time_mins * ratio;
-          seg.to = {
-            ...seg.to,
-            lat: clippedPath[clippedPath.length - 1][1],
-            lng: clippedPath[clippedPath.length - 1][0],
-            name: `${seg.to.name} (alight en-route)`,
-          };
-        }
-      }
-    }
-  }
-}
-
-// ── Node Lookup ──────────────────────────────────────────────────────
-
-export function findNodeByQuery(query: string): GraphNode | undefined {
-  // Try coordinates first: "lat,lng"
-  if (query.includes(',')) {
-    const parts = query.split(',').map(s => parseFloat(s.trim()));
-    if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
-      return findNearestNode(parts[0], parts[1]);
-    }
-  }
-  // Try exact name match
-  const byName = nodeByNameLower.get(query.toLowerCase().trim());
-  if (byName) return byName;
-
-  // Try partial match
-  const lowerQ = query.toLowerCase().trim();
-  for (const [name, node] of nodeByNameLower) {
-    if (name.includes(lowerQ) || lowerQ.includes(name)) return node;
-  }
-
-  return undefined;
-}
-
-export function findNearestNode(lat: number, lng: number): GraphNode {
-  let best = nodes[0];
-  let bestDist = Infinity;
-  for (const n of nodes) {
-    const d = haversine(lat, lng, n.lat, n.lng);
-    if (d < bestDist) { bestDist = d; best = n; }
-  }
-  return best;
-}
-
-export function getAllStationNames(): string[] {
-  return nodes.map(n => n.name);
+  return { ...bestPoint, dist: bestDist };
 }
 
 // ── Dijkstra Routing ─────────────────────────────────────────────────
 
-function edgeWeight(e: GraphEdge, opt: RouteOptions['optimization']): number {
-  const metro = isMetroEdge(e);
-  const speed = metro ? SPEED.metro : (SPEED[e.type] || 20);
-  const time = metro ? 4 : (e.distance_km / speed) * 60; // 4 mins per metro station
-  const cost =
-    metro ? 0 : // metro cost handled via tiered fare in cheapest path + totals
-    e.type === 'bus' ? getRoadFareEGP(e) :
-    (e.cost_egp ?? 0);
-
-  switch (opt) {
-    case 'fastest': return time;
-    case 'cheapest': return cost;
-    case 'balanced': return time * 0.6 + cost * 0.4;
-  }
-}
-
-function findRouteWithMetroFareState(
+function findRouteCore(
   startId: string,
   endId: string,
-  optimization: 'cheapest' | 'balanced',
+  optimization: RouteOptions['optimization'],
+  adj: Map<string, { to: string; edge: GraphEdge }[]>,
+  nodeLookup: Map<string, GraphNode>,
+  maxWalkingDist: number
 ): { pathNodes: GraphNode[]; edgesTaken: GraphEdge[] } | null {
-  // Dijkstra over an expanded state space so metro tiered fares are respected.
-  //
-  // State = (nodeId, metroUsed, metroStops)
-  // - metroUsed:  whether metro has been used at all (base 10 EGP applied once)
-  // - metroStops: stations crossed, capped at MAX_STOPS once the flat ceiling
-  //               (20 EGP for 24–39 stations) is reached — further metro travel
-  //               adds zero incremental cost, so all states beyond MAX_STOPS
-  //               are equivalent for optimisation purposes.
-  //
-  // Official tiers: 1–9→10, 10–16→12, 17–23→15, 24–39→20 EGP.
-  const MAX_STOPS = 39; // flat ceiling of the official fare table
-  type State = { nodeId: string; metroUsed: 0 | 1; metroStops: number };
-  const keyOf = (s: State) => `${s.nodeId}|${s.metroUsed}|${s.metroStops}`;
+  const MAX_STOPS = 39;
+  const BUS_BOARDING_PENALTY_MINS = 3; // Wait time for boarding a new bus
+  type State = { nodeId: string; metroUsed: 0 | 1; metroStops: number; consecutiveWalks: number; totalWalkKm: number };
+  const keyOf = (s: State) => `${s.nodeId}|${s.metroUsed}|${s.metroStops}|${s.consecutiveWalks}|${Math.round(s.totalWalkKm * 100)}`;
 
-  const startState: State = { nodeId: startId, metroUsed: 0, metroStops: 0 };
+  // ── Binary Min-Heap for O(log N) extract-min ──
+  type PQEntry = { key: string; d: number; state: State; lastBusName: string };
+  const heap: PQEntry[] = [];
+  const heapPush = (entry: PQEntry) => {
+    heap.push(entry);
+    let i = heap.length - 1;
+    while (i > 0) {
+      const parent = (i - 1) >> 1;
+      if (heap[parent].d <= heap[i].d) break;
+      [heap[parent], heap[i]] = [heap[i], heap[parent]];
+      i = parent;
+    }
+  };
+  const heapPop = (): PQEntry => {
+    const top = heap[0];
+    const last = heap.pop()!;
+    if (heap.length > 0) {
+      heap[0] = last;
+      let i = 0;
+      while (true) {
+        let smallest = i;
+        const l = 2 * i + 1, r = 2 * i + 2;
+        if (l < heap.length && heap[l].d < heap[smallest].d) smallest = l;
+        if (r < heap.length && heap[r].d < heap[smallest].d) smallest = r;
+        if (smallest === i) break;
+        [heap[smallest], heap[i]] = [heap[i], heap[smallest]];
+        i = smallest;
+      }
+    }
+    return top;
+  };
 
+  const startState: State = { nodeId: startId, metroUsed: 0, metroStops: 0, consecutiveWalks: 0, totalWalkKm: 0 };
   const dist = new Map<string, number>();
   const prev = new Map<string, { prevKey: string; edge: GraphEdge }>();
 
   dist.set(keyOf(startState), 0);
-  const pq: { key: string; d: number; state: State }[] = [{ key: keyOf(startState), d: 0, state: startState }];
+  heapPush({ key: keyOf(startState), d: 0, state: startState, lastBusName: '' });
 
-  let bestEndKey: string | null = null;
-  let bestEndDist = Infinity;
+  while (heap.length > 0) {
+    const { key: uKey, d: uDist, state: u, lastBusName } = heapPop();
+    if (uDist > (dist.get(uKey) ?? Infinity)) continue;
 
-  while (pq.length > 0) {
-    let minIdx = 0;
-    for (let i = 1; i < pq.length; i++) {
-      if (pq[i].d < pq[minIdx].d) minIdx = i;
-    }
-    const { key: uKey, d: uDist, state: u } = pq.splice(minIdx, 1)[0];
-    const known = dist.get(uKey);
-    if (known === undefined || uDist !== known) continue;
-
+    // Early termination: first time we pop the end node, it's optimal
     if (u.nodeId === endId) {
-      if (uDist < bestEndDist) {
-        bestEndDist = uDist;
-        bestEndKey = uKey;
+      // Reconstruct path
+      const edgesTaken: GraphEdge[] = [];
+      const pathNodes: GraphNode[] = [];
+      let currKey: string | null = uKey;
+      while (currKey) {
+        const [nodeId] = currKey.split('|');
+        const node = nodeLookup.get(nodeId);
+        if (node) pathNodes.unshift(node);
+        const info = prev.get(currKey);
+        if (!info) break;
+        edgesTaken.unshift(info.edge);
+        currKey = info.prevKey;
       }
+      return { pathNodes, edgesTaken };
     }
 
     const neighbors = adj.get(u.nodeId) ?? [];
     for (const { to: vId, edge: e } of neighbors) {
       if (!GRAPH_WALKING_ENABLED && e.type === 'walking') continue;
-      // Never walk between two metro stations: exiting requires a new ticket.
-      if (isMetroExitWalk(e)) continue;
+      if (isMetroExitWalk(e, nodeLookup)) continue;
+
+      const isWalk = e.type === 'walking';
+      if (isWalk && u.consecutiveWalks >= 1) continue;
+
+      const nextTotalWalk = u.totalWalkKm + (isWalk ? e.distance_km : 0);
+      if (nextTotalWalk > maxWalkingDist) continue;
+
       const metro = isMetroEdge(e);
       const speed = metro ? SPEED.metro : (SPEED[e.type] || 20);
-      const timeMins = metro ? 4 : (e.distance_km / speed) * 60;
+      
+      // Boarding penalty for new bus
+      const isBus = e.type === 'bus';
+      const isNewBusBoarding = isBus && e.name !== lastBusName;
+      const boardingPenalty = isNewBusBoarding ? BUS_BOARDING_PENALTY_MINS : 0;
+      
+      const timeMins = isWalk ? getWalkingWeight(e.distance_km) : (metro ? 4 : (e.distance_km / speed) * 60 + boardingPenalty);
 
       let edgeCostEGP = 0;
       if (!metro) {
@@ -439,300 +361,303 @@ function findRouteWithMetroFareState(
         metroUsed = 1;
         metroStops = nextStops;
       } else if (metroStops > 0) {
-        // Exiting the metro: ticket expires at the turnstile.
-        // Re-entry will require purchasing a brand-new ticket,
-        // so reset the stop counter. The next metro edge will
-        // trigger metroFareIncrement with metroUsedBefore=false,
-        // charging the full 10 EGP base fare again.
         metroUsed = 0;
         metroStops = 0;
       }
 
       const incCostEGP = edgeCostEGP + metroIncEGP;
+      let w = 0;
+      switch (optimization) {
+        case 'fastest': w = timeMins; break;
+        case 'cheapest': 
+          w = incCostEGP + (isWalk ? e.distance_km * 0.05 : 0); 
+          break;
+        case 'balanced': w = timeMins * 0.6 + incCostEGP * 0.4; break;
+      }
 
-      const w =
-        optimization === 'cheapest'
-          ? incCostEGP
-          : (timeMins * 0.6 + incCostEGP * 0.4);
-
-      const v: State = { nodeId: vId, metroUsed, metroStops };
+      const nextBusName = isBus ? e.name : '';
+      const v: State = { nodeId: vId, metroUsed, metroStops, consecutiveWalks: isWalk ? u.consecutiveWalks + 1 : 0, totalWalkKm: nextTotalWalk };
       const vKey = keyOf(v);
       const newDist = uDist + w;
       if (newDist < (dist.get(vKey) ?? Infinity)) {
         dist.set(vKey, newDist);
         prev.set(vKey, { prevKey: uKey, edge: e });
-        pq.push({ key: vKey, d: newDist, state: v });
+        heapPush({ key: vKey, d: newDist, state: v, lastBusName: nextBusName });
       }
     }
   }
 
-  if (!bestEndKey) return null;
+  return null;
+}
 
-  const edgesTaken: GraphEdge[] = [];
-  const pathNodes: GraphNode[] = [];
+// ── Public API ───────────────────────────────────────────────────────
 
-  let currKey: string | null = bestEndKey;
-  while (currKey) {
-    const [nodeId] = currKey.split('|');
-    const node = nodeById.get(nodeId);
-    if (node) pathNodes.unshift(node);
-    const info = prev.get(currKey);
-    if (!info) break;
-    edgesTaken.unshift(info.edge);
-    currKey = info.prevKey;
+export function findNodeByQuery(query: string): GraphNode | undefined {
+  if (query.includes(',')) {
+    const parts = query.split(',').map(s => parseFloat(s.trim()));
+    if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+      return findNearestNode(parts[0], parts[1]);
+    }
   }
+  const byName = nodeByNameLower.get(query.toLowerCase().trim());
+  if (byName) return byName;
+  const lowerQ = query.toLowerCase().trim();
+  for (const [name, node] of nodeByNameLower) {
+    if (name.includes(lowerQ) || lowerQ.includes(name)) return node;
+  }
+  return undefined;
+}
 
-  return { pathNodes, edgesTaken };
+export function findNearestNode(lat: number, lng: number): GraphNode {
+  if (nodes.length === 0) return { id: 'null', name: 'Unknown', lat, lng, type: 'location' };
+  let best = nodes[0];
+  let bestDist = Infinity;
+  for (const n of nodes) {
+    const d = haversine(lat, lng, n.lat, n.lng);
+    if (d < bestDist) { bestDist = d; best = n; }
+  }
+  return best;
+}
+
+export function getAllStationNames(): string[] {
+  return nodes.map(n => n.name);
 }
 
 export function findRoute(startId: string, endId: string, options: RouteOptions): RouteResult | null {
-  if (!nodeById.has(startId) || !nodeById.has(endId)) return null;
-  
-  if (startId === endId) {
-    // If the origin and destination are the same station (or both closest to it),
-    // and we have coordinates, the "path" is just the direct walk between them.
-    if (options.originCoords && options.destCoords) {
-      const d = haversine(options.originCoords.lat, options.originCoords.lng, options.destCoords.lat, options.destCoords.lng);
-      const time = (d / SPEED.walking) * 60;
-      const originNode: GraphNode = { id: 'origin', name: 'My Location', lat: options.originCoords.lat, lng: options.originCoords.lng, type: 'location' };
-      const destNode: GraphNode = { id: 'dest', name: 'Destination', lat: options.destCoords.lat, lng: options.destCoords.lng, type: 'location' };
-      
-      return {
-        segments: [{
-          from: originNode,
-          to: destNode,
-          type: 'walking',
-          name: 'Direct Walk',
-          distance_km: d,
-          cost_egp: 0,
-          time_mins: time,
-          path: [[originNode.lng, originNode.lat], [destNode.lng, destNode.lat]],
-        }],
-        path: [originNode, destNode],
-        total_distance_km: Math.round(d * 100) / 100,
-        total_time_mins: Math.round(time),
-        total_cost_egp: 0,
-        summary: ['🚶 Direct Walk'],
-      };
-    }
-    return null;
-  }
+  const sessionAdj = new Map<string, { to: string; edge: GraphEdge }[]>();
+  const sessionNodes = new Map<string, GraphNode>();
+  nodeByIdGlobal.forEach((n, id) => sessionNodes.set(id, n));
+  adjGlobal.forEach((neighbors, id) => sessionAdj.set(id, [...neighbors]));
 
-  let pathNodes: GraphNode[] = [];
-  let edgesTaken: GraphEdge[] = [];
+  const originCoords = options.originCoords;
+  const destCoords = options.destCoords;
 
-  if (options.optimization === 'cheapest' || options.optimization === 'balanced') {
-    const res = findRouteWithMetroFareState(startId, endId, options.optimization);
-    if (!res) return null;
-    pathNodes = res.pathNodes;
-    edgesTaken = res.edgesTaken;
-  } else {
-    const dist = new Map<string, number>();
-    const prev = new Map<string, { nodeId: string; edge: GraphEdge } | null>();
+  if (originCoords || destCoords) {
+    // ── H&R Deduplication Maps ──────────────────────────────────────
+    // Track best projection per route name to avoid duplicate virtual edges
+    // for the same bus route. Key = route name, Value = { dist, projection data }
+    const bestBoardByRoute = new Map<string, { dist: number; proj: ReturnType<typeof findClosestPointOnPolyline>; edge: GraphEdge }>();
+    const bestAlightByRoute = new Map<string, { dist: number; proj: ReturnType<typeof findClosestPointOnPolyline>; edge: GraphEdge }>();
 
-    for (const n of nodes) dist.set(n.id, Infinity);
-    dist.set(startId, 0);
-
-    // Simple priority queue (array-based is fine for <500 nodes)
-    const pq: { id: string; d: number }[] = [{ id: startId, d: 0 }];
-
-    while (pq.length > 0) {
-      // Extract min
-      let minIdx = 0;
-      for (let i = 1; i < pq.length; i++) {
-        if (pq[i].d < pq[minIdx].d) minIdx = i;
-      }
-      const { id: u, d: uDist } = pq.splice(minIdx, 1)[0];
-
-      if (uDist > (dist.get(u) ?? Infinity)) continue;
-      if (u === endId) break;
-
-      const neighbors = adj.get(u) ?? [];
-      for (const { to: v, edge: e } of neighbors) {
-        if (!GRAPH_WALKING_ENABLED && e.type === 'walking') continue;
-        // Never walk between two metro stations: exiting requires a new ticket.
-        if (isMetroExitWalk(e)) continue;
-        const w = edgeWeight(e, options.optimization);
-        const newDist = uDist + w;
-        if (newDist < (dist.get(v) ?? Infinity)) {
-          dist.set(v, newDist);
-          prev.set(v, { nodeId: u, edge: e });
-          pq.push({ id: v, d: newDist });
+    // ── Pre-scan: find best projection per route name (using spatial index) ──
+    if (originCoords) {
+      const nearbyBoardEdges = findNearbyBusEdges(originCoords.lat, originCoords.lng);
+      nearbyBoardEdges.forEach(e => {
+        const proj = findClosestPointOnPolyline(originCoords.lat, originCoords.lng, e.path);
+        if (proj.dist < HAIL_AND_RIDE_RADIUS_KM) {
+          const routeName = e.name;
+          const existing = bestBoardByRoute.get(routeName);
+          if (!existing || proj.dist < existing.dist) {
+            bestBoardByRoute.set(routeName, { dist: proj.dist, proj, edge: e });
+          }
         }
-      }
+      });
     }
 
-    // ── Reconstruct path ──────────────────────────────────────────────
-    if (!prev.has(endId) && startId !== endId) return null; // No path found
+    if (destCoords) {
+      const nearbyAlightEdges = findNearbyBusEdges(destCoords.lat, destCoords.lng);
+      nearbyAlightEdges.forEach(e => {
+        const proj = findClosestPointOnPolyline(destCoords.lat, destCoords.lng, e.path);
+        if (proj.dist < HAIL_AND_RIDE_RADIUS_KM) {
+          const routeName = e.name;
+          const existing = bestAlightByRoute.get(routeName);
+          if (!existing || proj.dist < existing.dist) {
+            bestAlightByRoute.set(routeName, { dist: proj.dist, proj, edge: e });
+          }
+        }
+      });
+    }
+    
+    if (originCoords) {
+      const originNode: GraphNode = { id: 'origin', name: 'My Location', lat: originCoords.lat, lng: originCoords.lng, type: 'location' };
+      sessionNodes.set('origin', originNode);
+      sessionAdj.set('origin', []);
+      
+      // 1. Connect origin to ALL physical stations within discovery radius.
+      nodes.forEach(n => {
+        const d = haversine(originCoords.lat, originCoords.lng, n.lat, n.lng);
+        if (d < MAX_STATION_SEARCH_RADIUS_KM) {
+          sessionAdj.get('origin')?.push({
+            to: n.id,
+            edge: { from: 'origin', to: n.id, type: 'walking', name: 'Walk to Station', distance_km: d, cost_egp: 0, path: [[originCoords.lng, originCoords.lat], [n.lng, n.lat]] }
+          });
+        }
+      });
 
-    let curr = endId;
-    while (curr) {
-      const node = nodeById.get(curr);
-      if (node) pathNodes.unshift(node);
-      const info = prev.get(curr);
-      if (!info) break;
-      edgesTaken.unshift(info.edge);
-      curr = info.nodeId;
+      // 2. Connect origin to Hail-and-Ride bus boarding points (deduplicated per route)
+      for (const [, best] of bestBoardByRoute) {
+        const e = best.edge;
+        const proj = best.proj;
+        const vNodeId = `v_board_${e.name.replace(/\s+/g, '_')}`;
+        const vNode: GraphNode = { id: vNodeId, name: `Board ${e.name}`, lat: proj.lat, lng: proj.lng, type: 'virtual_bus_stop' };
+        sessionNodes.set(vNodeId, vNode);
+        sessionAdj.get('origin')?.push({ to: vNodeId, edge: { from: 'origin', to: vNodeId, type: 'walking', name: 'Walk to Bus', distance_km: proj.dist, cost_egp: 0, path: [[originCoords.lng, originCoords.lat], [proj.lng, proj.lat]] } });
+        let rideDist = 0;
+        for (let i = proj.index; i < e.path.length - 1; i++) rideDist += haversine(e.path[i][1], e.path[i][0], e.path[i+1][1], e.path[i+1][0]);
+        const ridePath = e.path.slice(proj.index);
+        ridePath[0] = [proj.lng, proj.lat];
+        if (!sessionAdj.has(vNodeId)) sessionAdj.set(vNodeId, []);
+        sessionAdj.get(vNodeId)?.push({ to: e.to, edge: { from: vNodeId, to: e.to, type: 'bus', name: e.name, distance_km: rideDist, cost_egp: e.cost_egp, path: ridePath } });
+      }
+      startId = 'origin';
+    }
+    
+    if (destCoords) {
+      const destNode: GraphNode = { id: 'dest', name: 'Destination', lat: destCoords.lat, lng: destCoords.lng, type: 'location' };
+      sessionNodes.set('dest', destNode);
+      if (!sessionAdj.has('dest')) sessionAdj.set('dest', []);
+
+      // 1. Connect ALL nearby physical stations to dest
+      nodes.forEach(n => {
+        const d = haversine(n.lat, n.lng, destCoords.lat, destCoords.lng);
+        if (d < MAX_STATION_SEARCH_RADIUS_KM) {
+          if (!sessionAdj.has(n.id)) sessionAdj.set(n.id, []);
+          sessionAdj.get(n.id)?.push({
+            to: 'dest',
+            edge: { from: n.id, to: 'dest', type: 'walking', name: 'Walk to Destination', distance_km: d, cost_egp: 0, path: [[n.lng, n.lat], [destCoords.lng, destCoords.lat]] }
+          });
+        }
+      });
+
+      // 2. Connect Hail-and-Ride bus alighting points to dest (deduplicated per route)
+      for (const [, best] of bestAlightByRoute) {
+        const e = best.edge;
+        const proj = best.proj;
+        const vNodeId = `v_alight_${e.name.replace(/\s+/g, '_')}`;
+        const vNode: GraphNode = { id: vNodeId, name: `Alight ${e.name}`, lat: proj.lat, lng: proj.lng, type: 'virtual_bus_stop' };
+        sessionNodes.set(vNodeId, vNode);
+        let rideDist = 0;
+        for (let i = 0; i < proj.index; i++) rideDist += haversine(e.path[i][1], e.path[i][0], e.path[i+1][1], e.path[i+1][0]);
+        const ridePath = e.path.slice(0, proj.index + 1);
+        ridePath[ridePath.length - 1] = [proj.lng, proj.lat];
+        if (!sessionAdj.has(e.from)) sessionAdj.set(e.from, []);
+        sessionAdj.get(e.from)?.push({ to: vNodeId, edge: { from: e.from, to: vNodeId, type: 'bus', name: e.name, distance_km: rideDist, cost_egp: e.cost_egp, path: ridePath } });
+        if (!sessionAdj.has(vNodeId)) sessionAdj.set(vNodeId, []);
+        sessionAdj.get(vNodeId)?.push({ to: 'dest', edge: { from: vNodeId, to: 'dest', type: 'walking', name: 'Walk to Destination', distance_km: proj.dist, cost_egp: 0, path: [[proj.lng, proj.lat], [destCoords.lng, destCoords.lat]] } });
+      }
+
+      // 3. Board-to-Alight Shortcut: If both origin and dest project onto the same bus route,
+      // create a direct virtual edge with the clipped polyline in between.
+      if (originCoords) {
+        for (const [routeName, boardInfo] of bestBoardByRoute) {
+          const alightInfo = bestAlightByRoute.get(routeName);
+          if (!alightInfo) continue;
+
+          const boardEdge = boardInfo.edge;
+          const alightEdge = alightInfo.edge;
+
+          // Directional Validation: boarding point must come BEFORE alighting point
+          // on the polyline. We use the edge's path array — both projections must be
+          // on the same physical edge (same from/to or at least same path).
+          // If they're on different edges of the same route, the shortcut goes
+          // board→terminal→alight which is already handled by the graph.
+          if (boardEdge === alightEdge && boardInfo.proj.index < alightInfo.proj.index) {
+            const boardVNodeId = `v_board_${routeName.replace(/\s+/g, '_')}`;
+            const alightVNodeId = `v_alight_${routeName.replace(/\s+/g, '_')}`;
+
+            // Clip the polyline between board and alight points
+            const clippedPath = boardEdge.path.slice(boardInfo.proj.index, alightInfo.proj.index + 1);
+            clippedPath[0] = [boardInfo.proj.lng, boardInfo.proj.lat];
+            clippedPath[clippedPath.length - 1] = [alightInfo.proj.lng, alightInfo.proj.lat];
+
+            let clipDist = 0;
+            for (let i = 0; i < clippedPath.length - 1; i++) {
+              clipDist += haversine(clippedPath[i][1], clippedPath[i][0], clippedPath[i+1][1], clippedPath[i+1][0]);
+            }
+
+            if (!sessionAdj.has(boardVNodeId)) sessionAdj.set(boardVNodeId, []);
+            sessionAdj.get(boardVNodeId)?.push({
+              to: alightVNodeId,
+              edge: {
+                from: boardVNodeId, to: alightVNodeId,
+                type: 'bus', name: routeName,
+                distance_km: clipDist,
+                cost_egp: boardEdge.cost_egp,
+                path: clippedPath
+              }
+            });
+          }
+        }
+
+        // 4. Competitive Direct Walk
+        const d = haversine(originCoords.lat, originCoords.lng, destCoords.lat, destCoords.lng);
+        sessionAdj.get('origin')?.push({
+          to: 'dest',
+          edge: { from: 'origin', to: 'dest', type: 'walking', name: 'Direct Walk', distance_km: d, cost_egp: 0, path: [[originCoords.lng, originCoords.lat], [destCoords.lng, destCoords.lat]] }
+        });
+      }
+      endId = 'dest';
     }
   }
 
-  // ── Calculate totals ──────────────────────────────────────────────
-  // Track separate metro tickets: each contiguous run of metro edges is
-  // one ticket. When a non-metro edge interrupts, the ticket is finalized
-  // and the next metro edge starts a fresh ticket (exit = ticket expired).
-  let totalDist = 0;
-  let totalTime = 0;
-  let totalCost = 0;
+  const res = findRouteCore(startId, endId, options.optimization, sessionAdj, sessionNodes, options.maxWalkingDist || 10);
+  if (!res) return null;
+  const { pathNodes, edgesTaken } = res;
 
-  // Each ticket: { startSegIdx, stopCount }
+  // ── Post-process: merge consecutive bus segments from the same route ──
+  // This catches any remaining duplicates that slipped through Dijkstra
+  const mergedEdges: GraphEdge[] = [];
+  for (let i = 0; i < edgesTaken.length; i++) {
+    const curr = edgesTaken[i];
+    const prev = mergedEdges.length > 0 ? mergedEdges[mergedEdges.length - 1] : null;
+    if (prev && prev.type === 'bus' && curr.type === 'bus' && prev.name === curr.name) {
+      // Merge: extend prev edge to cover curr
+      prev.to = curr.to;
+      prev.distance_km += curr.distance_km;
+      if (curr.path && curr.path.length > 0) {
+        // Append path (skip first point to avoid duplicate)
+        prev.path = [...prev.path, ...curr.path.slice(1)];
+      }
+      // Don't double-count fare — same ride
+    } else {
+      mergedEdges.push({ ...curr });
+    }
+  }
+
+  let totalDist = 0; let totalTime = 0; let totalCost = 0;
   const metroTickets: { startSegIdx: number; stopCount: number; segIndices: number[] }[] = [];
   let currentTicket: { startSegIdx: number; stopCount: number; segIndices: number[] } | null = null;
-
   const segments: RouteSegment[] = [];
   const summary: string[] = [];
 
-  for (let i = 0; i < edgesTaken.length; i++) {
-    const e = edgesTaken[i];
-    const fromNode = nodeById.get(e.from)!;
-    const toNode = nodeById.get(e.to)!;
+  for (let i = 0; i < mergedEdges.length; i++) {
+    const e = mergedEdges[i];
+    const fromNode = sessionNodes.get(e.from)!;
+    const toNode = sessionNodes.get(e.to)!;
     const metro = isMetroEdge(e);
+    const isWalk = e.type === 'walking';
     const speed = metro ? SPEED.metro : (SPEED[e.type] || 20);
-    const time = metro ? 4 : (e.distance_km / speed) * 60;
+    const time = isWalk ? getWalkingWeight(e.distance_km) : (metro ? 4 : (e.distance_km / speed) * 60);
     let cost = 0;
-    const displayType = metro ? 'metro' : e.type;
-
     if (metro) {
-      if (!currentTicket) {
-        currentTicket = { startSegIdx: segments.length, stopCount: 0, segIndices: [] };
-      }
+      if (!currentTicket) currentTicket = { startSegIdx: segments.length, stopCount: 0, segIndices: [] };
       currentTicket.stopCount++;
       currentTicket.segIndices.push(segments.length);
-      // Cost applied later per-ticket
     } else {
-      // Non-metro edge: finalize any open metro ticket
-      if (currentTicket) {
-        metroTickets.push(currentTicket);
-        currentTicket = null;
-      }
+      if (currentTicket) { metroTickets.push(currentTicket); currentTicket = null; }
       cost = e.type === 'bus' ? getRoadFareEGP(e) : (e.cost_egp ?? 0);
       totalCost += cost;
     }
-
-    totalDist += e.distance_km;
-    totalTime += time;
-
-    segments.push({
-      from: fromNode,
-      to: toNode,
-      type: displayType,
-      name: e.name,
-      distance_km: e.distance_km,
-      cost_egp: cost,
-      time_mins: time,
-      path: e.path,
-    });
+    totalDist += e.distance_km; totalTime += time;
+    segments.push({ from: fromNode, to: toNode, type: metro ? 'metro' : e.type, name: e.name, distance_km: e.distance_km, cost_egp: cost, time_mins: time, path: e.path });
   }
-
-  // Finalize last open ticket
-  if (currentTicket) {
-    metroTickets.push(currentTicket);
-  }
-
-  // Apply per-ticket metro pricing and waiting time.
-  // A metro ticket is a single lump-sum purchase (10 / 12 / 15 / 20 EGP).
-  // Show the full ticket price on the FIRST segment, 0 on the rest.
+  if (currentTicket) metroTickets.push(currentTicket);
   for (const ticket of metroTickets) {
     const fare = getMetroFare(ticket.stopCount);
-    totalCost += fare;
-    totalTime += 11; // 11 mins platform wait per ticket
-
-    // Fold platform waiting time into the first metro segment of this ticket
+    totalCost += fare; totalTime += 11;
     segments[ticket.startSegIdx].time_mins += 11;
-
-    // Full fare on the entry segment, 0 on continuation segments
     segments[ticket.startSegIdx].cost_egp = fare;
-    for (const idx of ticket.segIndices) {
-      if (idx !== ticket.startSegIdx) {
-        segments[idx].cost_egp = 0;
-      }
-    }
+    for (const idx of ticket.segIndices) if (idx !== ticket.startSegIdx) segments[idx].cost_egp = 0;
   }
-
-  // Build human-readable summary
-  let currentName = '';
+  let lastMode = '';
   for (const s of segments) {
-    if (s.name !== currentName) {
-      currentName = s.name;
+    if (s.name !== lastMode) {
+      lastMode = s.name;
       if (s.type === 'metro') summary.push(`🚇 Metro (${s.name})`);
       else if (s.type === 'rail') summary.push(`🚂 Rail (${s.name})`);
       else if (s.type === 'bus') summary.push(`🚌 Bus: ${s.name}`);
       else summary.push(`🚶 Walk`);
     }
   }
-
-  // Add initial walk from origin coordinate
-  if (FREE_WALKING_ENABLED && options.originCoords && startId) {
-    const firstNode = nodeById.get(startId)!;
-    const d = haversine(options.originCoords.lat, options.originCoords.lng, firstNode.lat, firstNode.lng);
-    if (d > 0.05) { // Walk if > 50 meters
-      const originNode: GraphNode = { id: 'origin', name: 'My Location', lat: options.originCoords.lat, lng: options.originCoords.lng, type: 'location' };
-      const time = (d / SPEED.walking) * 60;
-      totalDist += d;
-      totalTime += time;
-      segments.unshift({
-        from: originNode,
-        to: firstNode,
-        type: 'walking',
-        name: 'Walk to Station',
-        distance_km: d,
-        cost_egp: 0,
-        time_mins: time,
-        path: [[originNode.lng, originNode.lat], [firstNode.lng, firstNode.lat]],
-      });
-      pathNodes.unshift(originNode);
-      summary.unshift(`🚶 Walk to ${firstNode.name}`);
-    }
-  }
-
-  // Add final walk to destination coordinate
-  if (FREE_WALKING_ENABLED && options.destCoords && endId) {
-    const lastNode = nodeById.get(endId)!;
-    const d = haversine(lastNode.lat, lastNode.lng, options.destCoords.lat, options.destCoords.lng);
-    if (d > 0.05) { // Walk if > 50 meters
-      const destNode: GraphNode = { id: 'dest', name: 'Destination', lat: options.destCoords.lat, lng: options.destCoords.lng, type: 'location' };
-      const time = (d / SPEED.walking) * 60;
-      totalDist += d;
-      totalTime += time;
-      segments.push({
-        from: lastNode,
-        to: destNode,
-        type: 'walking',
-        name: 'Walk to Destination',
-        distance_km: d,
-        cost_egp: 0,
-        time_mins: time,
-        path: [[lastNode.lng, lastNode.lat], [destNode.lng, destNode.lat]],
-      });
-      pathNodes.push(destNode);
-      summary.push(`🚶 Walk to Destination`);
-    }
-  }
-
-  // ── Hail-and-ride: clip bus boarding/alighting to real coords ─────
-  // This applies even when WALKING_ENABLED = false because the user may
-  // have provided explicit lat,lng coordinates for origin or destination.
-  applyHailAndRide(segments, options.originCoords, options.destCoords);
-
-  // Recalculate totals after clipping
-  const finalDist = segments.reduce((s, seg) => s + seg.distance_km, 0);
-  const finalTime = segments.reduce((s, seg) => s + seg.time_mins, 0);
-
-  return {
-    segments,
-    path: pathNodes,
-    total_distance_km: Math.round(finalDist * 100) / 100,
-    total_time_mins: Math.round(finalTime),
-    total_cost_egp: Math.round(totalCost * 100) / 100,
-    summary,
-  };
+  return { segments, path: pathNodes, total_distance_km: Math.round(totalDist * 100) / 100, total_time_mins: Math.round(totalTime), total_cost_egp: Math.round(totalCost * 100) / 100, summary };
 }

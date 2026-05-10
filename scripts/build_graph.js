@@ -108,7 +108,8 @@ busEdges.forEach(e => {
         ? e.cost_egp
         : ((e.name || '').toLowerCase().includes('minibus') || (e.name || '').toLowerCase().includes('microbus') ? 19 : 13),
       // Keep path for rendering, but use real distance for time calc
-      path: e.path
+      path: e.path,
+      bbox: e.bbox
     });
     busLinked++;
   }
@@ -164,8 +165,8 @@ metroRailEdges.forEach(e => {
     })
     .filter(x => {
       const globalMin = nodeClosestLineDist.get(x.node.id);
-      // It belongs to this line if it is < 500m away, OR it's the station's closest line (up to 1km)
-      return x.dist < 0.5 || (x.dist <= globalMin + 0.05 && x.dist < 1.0);
+      // It belongs to this line if it is < 800m away, OR it's the station's closest line (up to 1.5km)
+      return x.dist < 0.8 || (x.dist <= globalMin + 0.05 && x.dist < 1.5);
     })
     .sort((a, b) => a.pathIdx - b.pathIdx); // sort along the polyline direction
 
@@ -186,33 +187,76 @@ metroRailEdges.forEach(e => {
     adjacency.push({
       from: u.id,
       to: v.id,
-      type: e.type,
+      type: 'metro',  // Always 'metro' for metro lines, regardless of source edge type
       name: e.name,
       distance_km: d,
       cost_egp: null,
-      path: segmentPath
+      path: segmentPath,
+      bbox: e.bbox
     });
     // Bidirectional
     adjacency.push({
       from: v.id,
       to: u.id,
-      type: e.type,
+      type: 'metro',  // Always 'metro' for metro lines
       name: e.name,
       distance_km: d,
       cost_egp: null,
-      path: [...segmentPath].reverse()
+      path: [...segmentPath].reverse(),
+      bbox: e.bbox
     });
   }
 });
 
+// Diagnostic: check for metro stops that weren't assigned to any metro line
+const metroEdgeNodes = new Set();
+adjacency.filter(e => e.type === 'metro').forEach(e => { metroEdgeNodes.add(e.from); metroEdgeNodes.add(e.to); });
+const disconnectedMetro = uniqueNodes.filter(n => n.type === 'metro_stop' && !metroEdgeNodes.has(n.id));
+if (disconnectedMetro.length > 0) {
+  console.log(`⚠️  ${disconnectedMetro.length} metro stations not snapped to any line:`);
+  disconnectedMetro.forEach(n => {
+    let closestDist = Infinity;
+    let closestLine = '';
+    metroRailEdges.forEach(e => {
+      for (let i = 0; i < e.path.length; i++) {
+        const d = haversine(n.lat, n.lng, e.path[i][1], e.path[i][0]);
+        if (d < closestDist) { closestDist = d; closestLine = e.name; }
+      }
+    });
+    console.log(`   ${n.name} (${n.id}) — closest: ${closestLine} at ${closestDist.toFixed(2)}km`);
+  });
+}
+
 console.log(`Total adjacency edges: ${adjacency.length}`);
 
 // 4c. WALKING TRANSFERS → connect nearby stations with context-aware distances
+// Hub Focus: First, calculate the degree (connectivity) of each node to identify hubs.
+const nodeDegree = new Map();
+const nodeLines = new Map();
+adjacency.forEach(e => {
+  nodeDegree.set(e.from, (nodeDegree.get(e.from) || 0) + 1);
+  nodeDegree.set(e.to, (nodeDegree.get(e.to) || 0) + 1);
+  
+  const fromLines = nodeLines.get(e.from) || new Set();
+  const toLines = nodeLines.get(e.to) || new Set();
+  fromLines.add(e.name);
+  toLines.add(e.name);
+  nodeLines.set(e.from, fromLines);
+  nodeLines.set(e.to, toLines);
+});
+
 let walkingLinked = 0;
 for (let i = 0; i < uniqueNodes.length; i++) {
   for (let j = i + 1; j < uniqueNodes.length; j++) {
     const u = uniqueNodes[i];
     const v = uniqueNodes[j];
+    
+    // Intra-Line Restriction: Never walk between nodes on the same line
+    const uLines = nodeLines.get(u.id) || new Set();
+    const vLines = nodeLines.get(v.id) || new Set();
+    const commonLines = [...uLines].filter(l => vLines.has(l));
+    if (commonLines.length > 0) continue;
+
     const d = haversine(u.lat, u.lng, v.lat, v.lng);
 
     // Determine max walking threshold based on node types
@@ -222,13 +266,25 @@ for (let i = 0; i < uniqueNodes.length; i++) {
     if (types === 'bus_stop-metro_stop' || types === 'bus_stop-rail_stop') {
       // Bus stop to metro/rail station: walk up to 800m
       maxDist = 0.8;
-    } else if (types === 'metro_stop-metro_stop' || types === 'metro_stop-rail_stop') {
-      // Metro-to-metro line transfer: walk up to 300m (e.g. Sadat, Attaba)
+    } else if (types === 'metro_stop-metro_stop' || types === 'metro_stop-rail_stop' || types === 'rail_stop-rail_stop') {
+      // Metro/Rail-to-Metro/Rail line transfer: walk up to 300m (e.g. Sadat, Attaba)
       maxDist = 0.3;
     } else if (types === 'bus_stop-bus_stop') {
-      // Bus-to-bus walking: only very close stops (same interchange area)
-      maxDist = 0.2;
+      // Bus-to-bus walking: only very close stops (300m per directive)
+      maxDist = 0.3;
     }
+
+    if (maxDist === 0) continue;
+
+    // Hub Focus: Only allow walking to/from nodes with sufficient connectivity.
+    // Bus-to-bus requires higher degree (> 2) to reduce low-value walking edges.
+    // Bus-to-metro/rail requires only degree > 1. Very close stops (< 100m) are always allowed.
+    const uDeg = nodeDegree.get(u.id) || 0;
+    const vDeg = nodeDegree.get(v.id) || 0;
+    const isBusToBus = types === 'bus_stop-bus_stop';
+    const minDegree = isBusToBus ? 2 : 1;
+    const isHub = uDeg > minDegree || vDeg > minDegree;
+    if (!isHub && d > 0.1) continue;
 
     if (d > 0 && d < maxDist) {
       adjacency.push({
@@ -253,7 +309,7 @@ console.log(`Walking edges linked: ${walkingLinked}`);
 const edgeSet = new Set();
 const dedupedAdj = [];
 adjacency.forEach(e => {
-  const key = `${e.from}_${e.to}_${e.type}`;
+  const key = `${e.from}_${e.to}_${e.type}_${e.name}`;
   if (!edgeSet.has(key)) {
     edgeSet.add(key);
     dedupedAdj.push(e);
@@ -279,6 +335,45 @@ fs.writeFileSync(
 console.log(`\n✅ Written routing_nodes.json (${uniqueNodes.length} nodes)`);
 console.log(`✅ Written routing_edges.json (${dedupedAdj.length} edges)`);
 
+// ── 7. BUILD SPATIAL INDEX ──────────────────────────────────────────
+// Grid-based spatial hash for bus routes: divide Cairo into 0.01° (~1.1km) cells.
+// For each cell, store indices of bus edges whose bbox overlaps that cell.
+const CELL_SIZE = 0.01;
+const spatialIndex = {};
+const busEdgesForIndex = dedupedAdj.filter(e => e.type === 'bus');
+
+busEdgesForIndex.forEach((e, idx) => {
+  if (!e.bbox && (!e.path || e.path.length === 0)) return;
+  let minLat, minLng, maxLat, maxLng;
+  if (e.bbox) {
+    [minLat, minLng, maxLat, maxLng] = e.bbox;
+  } else {
+    const lats = e.path.map(p => p[1]);
+    const lngs = e.path.map(p => p[0]);
+    minLat = Math.min(...lats); minLng = Math.min(...lngs);
+    maxLat = Math.max(...lats); maxLng = Math.max(...lngs);
+  }
+  
+  const cellMinLat = Math.floor(minLat / CELL_SIZE);
+  const cellMaxLat = Math.floor(maxLat / CELL_SIZE);
+  const cellMinLng = Math.floor(minLng / CELL_SIZE);
+  const cellMaxLng = Math.floor(maxLng / CELL_SIZE);
+  
+  for (let clat = cellMinLat; clat <= cellMaxLat; clat++) {
+    for (let clng = cellMinLng; clng <= cellMaxLng; clng++) {
+      const key = `${clat},${clng}`;
+      if (!spatialIndex[key]) spatialIndex[key] = [];
+      spatialIndex[key].push(idx);
+    }
+  }
+});
+
+fs.writeFileSync(
+  path.join(outDir, 'spatial_index.json'),
+  JSON.stringify({ cellSize: CELL_SIZE, index: spatialIndex })
+);
+console.log(`✅ Written spatial_index.json (${Object.keys(spatialIndex).length} cells, ${busEdgesForIndex.length} bus edges indexed)`);
+
 // Stats
 const nodeTypes = {};
 uniqueNodes.forEach(n => { nodeTypes[n.type] = (nodeTypes[n.type] || 0) + 1; });
@@ -287,3 +382,4 @@ console.log('\nNode breakdown:', nodeTypes);
 const edgeTypes = {};
 dedupedAdj.forEach(e => { edgeTypes[e.type] = (edgeTypes[e.type] || 0) + 1; });
 console.log('Edge breakdown:', edgeTypes);
+

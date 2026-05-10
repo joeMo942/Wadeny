@@ -101,6 +101,11 @@ def parse_bus_routes(dbf_path, shp_path):
                 if fare is None or fare <= 0:
                     fare = c + (m * dist)
                 
+                # Calculate Bounding Box
+                lats = [p[1] for p in shape.points]
+                lngs = [p[0] for p in shape.points]
+                bbox = [min(lats), min(lngs), max(lats), max(lngs)]
+                
                 # We store the raw polyline for TomTom API later
                 edges.append({
                     "id": route_id,
@@ -110,7 +115,8 @@ def parse_bus_routes(dbf_path, shp_path):
                     "destination": record.get('destinatio', 'Unknown'),
                     "distance_km": dist,
                     "cost_egp": round(fare, 2),
-                    "path": shape.points # list of [lon, lat]
+                    "path": shape.points, # list of [lon, lat]
+                    "bbox": bbox
                 })
     except Exception as e:
         print(f"Error parsing bus routes {dbf_path}: {e}")
@@ -128,13 +134,20 @@ def parse_rail_routes(dbf_path, shp_path, type_label):
             shape = shapes[i]
             if shape.shapeType == 3 and len(shape.points) > 0:
                 route_id = record.get('route_id') or record.get('trip_id') or f"{type_label}_{i}"
+                
+                # Calculate Bounding Box
+                lats = [p[1] for p in shape.points]
+                lngs = [p[0] for p in shape.points]
+                bbox = [min(lats), min(lngs), max(lats), max(lngs)]
+
                 edges.append({
                     "id": route_id,
                     "type": type_label,
                     "name": record.get('route_long', record.get('route_desc', f"Route {route_id}")),
                     "distance_km": None, # Will be computed later or in routing
                     "cost_egp": None, # Handled dynamically by tier system for metro
-                    "path": shape.points
+                    "path": shape.points,
+                    "bbox": bbox
                 })
     except Exception as e:
         print(f"Error parsing rail routes {dbf_path}: {e}")

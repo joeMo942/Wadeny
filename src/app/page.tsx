@@ -16,6 +16,7 @@ export default function Home() {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [suggestionTarget, setSuggestionTarget] = useState<'from' | 'to'>('from');
   const [selectionMode, setSelectionMode] = useState<'from' | 'to' | null>(null);
+  const [maxWalkingDist, setMaxWalkingDist] = useState(1);
 
   const handleSearch = async () => {
     if (!from.trim() || !to.trim()) {
@@ -30,7 +31,7 @@ export default function Home() {
       const res = await fetch('/api/route/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to, options: { optimization, maxWalkingDist: 1 } })
+        body: JSON.stringify({ from, to, options: { optimization, maxWalkingDist } })
       });
       const data = await res.json();
       if (data.error) {
@@ -84,13 +85,21 @@ export default function Home() {
   const startNode = selectedTransport?.path?.[0] || null;
   const endNode = selectedTransport?.path?.[selectedTransport.path.length - 1] || null;
 
-  // Group segments by name for detailed UI display
+  // Group segments by name for detailed UI display, merging consecutive same-route bus phases
   const groupedPhases: any[] = [];
   if (selectedTransport?.segments) {
     let currentPhase: any = null;
     for (const seg of selectedTransport.segments) {
-      if (!currentPhase || currentPhase.name !== seg.name) {
+      // Merge consecutive bus segments with the same route name (prevents "2 bus passes" display)
+      const shouldMerge = currentPhase && currentPhase.name === seg.name;
+      if (!shouldMerge) {
         if (currentPhase) groupedPhases.push(currentPhase);
+        // Detect Hail-and-Ride: virtual bus stops have IDs starting with "v_board" or "v_alight"
+        const isHailAndRide = seg.type === 'bus' && (
+          seg.from.id?.startsWith('v_board') || seg.from.id?.startsWith('v_alight') ||
+          seg.to.id?.startsWith('v_board') || seg.to.id?.startsWith('v_alight') ||
+          seg.from.type === 'virtual_bus_stop' || seg.to.type === 'virtual_bus_stop'
+        );
         currentPhase = {
           name: seg.name,
           type: seg.type,
@@ -99,6 +108,7 @@ export default function Home() {
           cost: seg.cost_egp || 0,
           time: seg.time_mins || 0,
           distance: seg.distance_km || 0,
+          isHailAndRide,
           subSegments: [seg]
         };
       } else {
@@ -158,6 +168,18 @@ export default function Home() {
                 📍
               </button>
             </div>
+          </div>
+
+          <div className="input-group">
+            <label>Max Walking Distance (km)</label>
+            <input
+              type="number"
+              min="0.1"
+              step="0.1"
+              value={maxWalkingDist}
+              onChange={(e) => setMaxWalkingDist(parseFloat(e.target.value) || 0.1)}
+              className="glass-input"
+            />
           </div>
 
           <div className="options-grid">
@@ -235,6 +257,7 @@ export default function Home() {
                   <div key={i} className="phase-card glass">
                     <div className="phase-header">
                       <span className={`mode-badge mode-${phase.type}`}>{phase.type}</span>
+                      {phase.isHailAndRide && <span className="mode-badge mode-hail" title="Board/alight anywhere along the route">🖐️ Hail</span>}
                       <span className="phase-name">{phase.name}</span>
                     </div>
                     <div className="phase-route">

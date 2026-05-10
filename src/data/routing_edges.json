@@ -1933590,7 +1933590,7 @@
   {
     "from": "metro_stop_34",
     "to": "metro_stop_33",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2912833166603703,
     "cost_egp": null,
@@ -1933652,7 +1933652,7 @@
   {
     "from": "metro_stop_33",
     "to": "metro_stop_34",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2912833166603703,
     "cost_egp": null,
@@ -1933714,7 +1933714,7 @@
   {
     "from": "metro_stop_33",
     "to": "metro_stop_32",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.7937727663324547,
     "cost_egp": null,
@@ -1933780,7 +1933780,7 @@
   {
     "from": "metro_stop_32",
     "to": "metro_stop_33",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.7937727663324547,
     "cost_egp": null,
@@ -1933846,7 +1933846,7 @@
   {
     "from": "metro_stop_32",
     "to": "metro_stop_31",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.0562091613997067,
     "cost_egp": null,
@@ -1933880,7 +1933880,7 @@
   {
     "from": "metro_stop_31",
     "to": "metro_stop_32",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.0562091613997067,
     "cost_egp": null,
@@ -1933914,7 +1933914,7 @@
   {
     "from": "metro_stop_31",
     "to": "metro_stop_30",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2341298963596237,
     "cost_egp": null,
@@ -1933956,7 +1933956,7 @@
   {
     "from": "metro_stop_30",
     "to": "metro_stop_31",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2341298963596237,
     "cost_egp": null,
@@ -1933998,7 +1933998,7 @@
   {
     "from": "metro_stop_30",
     "to": "metro_stop_29",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.8483011105862296,
     "cost_egp": null,
@@ -1934044,7 +1934044,7 @@
   {
     "from": "metro_stop_29",
     "to": "metro_stop_30",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.8483011105862296,
     "cost_egp": null,
@@ -1934090,7 +1934090,7 @@
   {
     "from": "metro_stop_29",
     "to": "metro_stop_28",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.883914355921027,
     "cost_egp": null,
@@ -1934144,7 +1934144,7 @@
   {
     "from": "metro_stop_28",
     "to": "metro_stop_29",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.883914355921027,
     "cost_egp": null,
@@ -1934198,7 +1934198,7 @@
   {
     "from": "metro_stop_28",
     "to": "metro_stop_27",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.0795757489766216,
     "cost_egp": null,
@@ -1934244,7 +1934244,7 @@
   {
     "from": "metro_stop_27",
     "to": "metro_stop_28",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.0795757489766216,
     "cost_egp": null,
@@ -1934290,7 +1934290,7 @@
   {
     "from": "metro_stop_27",
     "to": "metro_stop_87",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.8971721961362293,
     "cost_egp": null,
@@ -1934324,7 +1934324,7 @@
   {
     "from": "metro_stop_87",
     "to": "metro_stop_27",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.8971721961362293,
     "cost_egp": null,
@@ -1934358,7 +1934358,7 @@
   {
     "from": "metro_stop_87",
     "to": "metro_stop_26",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.6472772782211713,
     "cost_egp": null,
@@ -1934384,7 +1934384,7 @@
   {
     "from": "metro_stop_26",
     "to": "metro_stop_87",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.6472772782211713,
     "cost_egp": null,
@@ -1934410,7 +1934410,7 @@
   {
     "from": "metro_stop_26",
     "to": "metro_stop_25",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.857150345395037,
     "cost_egp": null,
@@ -1934444,7 +1934444,7 @@
   {
     "from": "metro_stop_25",
     "to": "metro_stop_26",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.857150345395037,
     "cost_egp": null,
@@ -1934478,7 +1934478,7 @@
   {
     "from": "metro_stop_25",
     "to": "metro_stop_24",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.0732079232837777,
     "cost_egp": null,
@@ -1934532,7 +1934532,7 @@
   {
     "from": "metro_stop_24",
     "to": "metro_stop_25",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.0732079232837777,
     "cost_egp": null,
@@ -1934586,7 +1934586,7 @@
   {
     "from": "metro_stop_24",
     "to": "metro_stop_23",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.567431940618507,
     "cost_egp": null,
@@ -1934652,7 +1934652,7 @@
   {
     "from": "metro_stop_23",
     "to": "metro_stop_24",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.567431940618507,
     "cost_egp": null,
@@ -1934718,7 +1934718,7 @@
   {
     "from": "metro_stop_23",
     "to": "metro_stop_22",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 2.010183110275716,
     "cost_egp": null,
@@ -1934772,7 +1934772,7 @@
   {
     "from": "metro_stop_22",
     "to": "metro_stop_23",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 2.010183110275716,
     "cost_egp": null,
@@ -1934826,7 +1934826,7 @@
   {
     "from": "metro_stop_22",
     "to": "metro_stop_21",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.5624359557208848,
     "cost_egp": null,
@@ -1934844,7 +1934844,7 @@
   {
     "from": "metro_stop_21",
     "to": "metro_stop_22",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.5624359557208848,
     "cost_egp": null,
@@ -1934862,7 +1934862,7 @@
   {
     "from": "metro_stop_21",
     "to": "metro_stop_20",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.5331035542454731,
     "cost_egp": null,
@@ -1934880,7 +1934880,7 @@
   {
     "from": "metro_stop_20",
     "to": "metro_stop_21",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.5331035542454731,
     "cost_egp": null,
@@ -1934897,48 +1934897,104 @@
   },
   {
     "from": "metro_stop_20",
-    "to": "metro_stop_19",
-    "type": "rail",
+    "to": "metro_stop_44",
+    "type": "metro",
     "name": "Metro Line 1",
-    "distance_km": 1.0836082787460373,
+    "distance_km": 0.7979972183035323,
     "cost_egp": null,
     "path": [
       [
         31.23881027423164,
         30.053542445547464
-      ],
-      [
-        31.234832055347425,
-        30.049802021256284
-      ],
-      [
-        31.234812944608194,
-        30.048612042462736
-      ],
-      [
-        31.234866337331397,
-        30.04712635012521
-      ],
-      [
-        31.235292221831656,
-        30.045954643880606
-      ],
-      [
-        31.23540873028577,
-        30.045411999469138
-      ],
-      [
-        31.235709221514526,
-        30.04394868681311
       ]
     ]
   },
   {
-    "from": "metro_stop_19",
+    "from": "metro_stop_44",
     "to": "metro_stop_20",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
-    "distance_km": 1.0836082787460373,
+    "distance_km": 0.7979972183035323,
+    "cost_egp": null,
+    "path": [
+      [
+        31.23881027423164,
+        30.053542445547464
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_44",
+    "to": "metro_stop_278",
+    "type": "metro",
+    "name": "Metro Line 1",
+    "distance_km": 1.4522557125167086,
+    "cost_egp": null,
+    "path": [
+      [
+        31.23881027423164,
+        30.053542445547464
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_278",
+    "to": "metro_stop_44",
+    "type": "metro",
+    "name": "Metro Line 1",
+    "distance_km": 1.4522557125167086,
+    "cost_egp": null,
+    "path": [
+      [
+        31.23881027423164,
+        30.053542445547464
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_278",
+    "to": "metro_stop_19",
+    "type": "metro",
+    "name": "Metro Line 1",
+    "distance_km": 1.353897879701427,
+    "cost_egp": null,
+    "path": [
+      [
+        31.23881027423164,
+        30.053542445547464
+      ],
+      [
+        31.234832055347425,
+        30.049802021256284
+      ],
+      [
+        31.234812944608194,
+        30.048612042462736
+      ],
+      [
+        31.234866337331397,
+        30.04712635012521
+      ],
+      [
+        31.235292221831656,
+        30.045954643880606
+      ],
+      [
+        31.23540873028577,
+        30.045411999469138
+      ],
+      [
+        31.235709221514526,
+        30.04394868681311
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_19",
+    "to": "metro_stop_278",
+    "type": "metro",
+    "name": "Metro Line 1",
+    "distance_km": 1.353897879701427,
     "cost_egp": null,
     "path": [
       [
@@ -1934973,10 +1935029,10 @@
   },
   {
     "from": "metro_stop_19",
-    "to": "metro_stop_18",
-    "type": "rail",
+    "to": "metro_stop_43",
+    "type": "metro",
     "name": "Metro Line 1",
-    "distance_km": 0.9526049930493128,
+    "distance_km": 0.8372998720346088,
     "cost_egp": null,
     "path": [
       [
@@ -1934987,6 +1935043,42 @@
         31.237163733172224,
         30.041916326750624
       ],
+      [
+        31.23791014164982,
+        30.040983169470337
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_43",
+    "to": "metro_stop_19",
+    "type": "metro",
+    "name": "Metro Line 1",
+    "distance_km": 0.8372998720346088,
+    "cost_egp": null,
+    "path": [
+      [
+        31.23791014164982,
+        30.040983169470337
+      ],
+      [
+        31.237163733172224,
+        30.041916326750624
+      ],
+      [
+        31.235709221514526,
+        30.04394868681311
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_43",
+    "to": "metro_stop_18",
+    "type": "metro",
+    "name": "Metro Line 1",
+    "distance_km": 1.2378118550737365,
+    "cost_egp": null,
+    "path": [
       [
         31.23791014164982,
         30.040983169470337
@@ -1935003,10 +1935095,10 @@
   },
   {
     "from": "metro_stop_18",
-    "to": "metro_stop_19",
-    "type": "rail",
+    "to": "metro_stop_43",
+    "type": "metro",
     "name": "Metro Line 1",
-    "distance_km": 0.9526049930493128,
+    "distance_km": 1.2378118550737365,
     "cost_egp": null,
     "path": [
       [
@@ -1935020,21 +1935112,13 @@
       [
         31.23791014164982,
         30.040983169470337
-      ],
-      [
-        31.237163733172224,
-        30.041916326750624
-      ],
-      [
-        31.235709221514526,
-        30.04394868681311
       ]
     ]
   },
   {
     "from": "metro_stop_18",
     "to": "metro_stop_17",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.7523716933717822,
     "cost_egp": null,
@@ -1935072,7 +1935156,7 @@
   {
     "from": "metro_stop_17",
     "to": "metro_stop_18",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.7523716933717822,
     "cost_egp": null,
@@ -1935110,7 +1935194,7 @@
   {
     "from": "metro_stop_17",
     "to": "metro_stop_16",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.3433678491800645,
     "cost_egp": null,
@@ -1935160,7 +1935244,7 @@
   {
     "from": "metro_stop_16",
     "to": "metro_stop_17",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.3433678491800645,
     "cost_egp": null,
@@ -1935210,7 +1935294,7 @@
   {
     "from": "metro_stop_16",
     "to": "metro_stop_15",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2921991795714896,
     "cost_egp": null,
@@ -1935268,7 +1935352,7 @@
   {
     "from": "metro_stop_15",
     "to": "metro_stop_16",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2921991795714896,
     "cost_egp": null,
@@ -1935326,7 +1935410,7 @@
   {
     "from": "metro_stop_15",
     "to": "metro_stop_14",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.1898862836228472,
     "cost_egp": null,
@@ -1935380,7 +1935464,7 @@
   {
     "from": "metro_stop_14",
     "to": "metro_stop_15",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.1898862836228472,
     "cost_egp": null,
@@ -1935434,7 +1935518,7 @@
   {
     "from": "metro_stop_14",
     "to": "metro_stop_13",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.831002707315469,
     "cost_egp": null,
@@ -1935484,7 +1935568,7 @@
   {
     "from": "metro_stop_13",
     "to": "metro_stop_14",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.831002707315469,
     "cost_egp": null,
@@ -1935534,7 +1935618,7 @@
   {
     "from": "metro_stop_13",
     "to": "metro_stop_12",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.6015124292071308,
     "cost_egp": null,
@@ -1935584,7 +1935668,7 @@
   {
     "from": "metro_stop_12",
     "to": "metro_stop_13",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.6015124292071308,
     "cost_egp": null,
@@ -1935634,7 +1935718,7 @@
   {
     "from": "metro_stop_12",
     "to": "metro_stop_11",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2466226601780304,
     "cost_egp": null,
@@ -1935660,7 +1935744,7 @@
   {
     "from": "metro_stop_11",
     "to": "metro_stop_12",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2466226601780304,
     "cost_egp": null,
@@ -1935686,7 +1935770,7 @@
   {
     "from": "metro_stop_11",
     "to": "metro_stop_10",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.9263249169830002,
     "cost_egp": null,
@@ -1935732,7 +1935816,7 @@
   {
     "from": "metro_stop_10",
     "to": "metro_stop_11",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.9263249169830002,
     "cost_egp": null,
@@ -1935778,7 +1935862,7 @@
   {
     "from": "metro_stop_10",
     "to": "metro_stop_9",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2028021591795939,
     "cost_egp": null,
@@ -1935828,7 +1935912,7 @@
   {
     "from": "metro_stop_9",
     "to": "metro_stop_10",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.2028021591795939,
     "cost_egp": null,
@@ -1935878,7 +1935962,7 @@
   {
     "from": "metro_stop_9",
     "to": "metro_stop_8",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.4134028104167076,
     "cost_egp": null,
@@ -1935932,7 +1936016,7 @@
   {
     "from": "metro_stop_8",
     "to": "metro_stop_9",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.4134028104167076,
     "cost_egp": null,
@@ -1935986,7 +1936070,7 @@
   {
     "from": "metro_stop_8",
     "to": "metro_stop_7",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.3062563297781338,
     "cost_egp": null,
@@ -1936028,7 +1936112,7 @@
   {
     "from": "metro_stop_7",
     "to": "metro_stop_8",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.3062563297781338,
     "cost_egp": null,
@@ -1936070,7 +1936154,7 @@
   {
     "from": "metro_stop_7",
     "to": "metro_stop_6",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 2.4676598773155316,
     "cost_egp": null,
@@ -1936144,7 +1936228,7 @@
   {
     "from": "metro_stop_6",
     "to": "metro_stop_7",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 2.4676598773155316,
     "cost_egp": null,
@@ -1936218,7 +1936302,7 @@
   {
     "from": "metro_stop_6",
     "to": "metro_stop_5",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.1077839024238223,
     "cost_egp": null,
@@ -1936256,7 +1936340,7 @@
   {
     "from": "metro_stop_5",
     "to": "metro_stop_6",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.1077839024238223,
     "cost_egp": null,
@@ -1936294,7 +1936378,7 @@
   {
     "from": "metro_stop_5",
     "to": "metro_stop_4",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 2.213458118293106,
     "cost_egp": null,
@@ -1936332,7 +1936416,7 @@
   {
     "from": "metro_stop_4",
     "to": "metro_stop_5",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 2.213458118293106,
     "cost_egp": null,
@@ -1936370,7 +1936454,7 @@
   {
     "from": "metro_stop_4",
     "to": "metro_stop_3",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.239378295466104,
     "cost_egp": null,
@@ -1936400,7 +1936484,7 @@
   {
     "from": "metro_stop_3",
     "to": "metro_stop_4",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.239378295466104,
     "cost_egp": null,
@@ -1936430,7 +1936514,7 @@
   {
     "from": "metro_stop_3",
     "to": "metro_stop_2",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.9007033365399512,
     "cost_egp": null,
@@ -1936448,7 +1936532,7 @@
   {
     "from": "metro_stop_2",
     "to": "metro_stop_3",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 0.9007033365399512,
     "cost_egp": null,
@@ -1936466,7 +1936550,7 @@
   {
     "from": "metro_stop_2",
     "to": "metro_stop_1",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.7416967490163306,
     "cost_egp": null,
@@ -1936528,7 +1936612,7 @@
   {
     "from": "metro_stop_1",
     "to": "metro_stop_2",
-    "type": "rail",
+    "type": "metro",
     "name": "Metro Line 1",
     "distance_km": 1.7416967490163306,
     "cost_egp": null,
@@ -1937413,16 +1937497,48 @@
   },
   {
     "from": "metro_stop_21",
-    "to": "metro_stop_44",
+    "to": "metro_stop_20",
     "type": "metro",
     "name": "Metro Line 2",
-    "distance_km": 0.6701668732328989,
+    "distance_km": 0.5331035542454731,
     "cost_egp": null,
     "path": [
       [
         31.24634585664171,
         30.056205376185687
       ],
+      [
+        31.24671499565747,
+        30.05483099552231
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_20",
+    "to": "metro_stop_21",
+    "type": "metro",
+    "name": "Metro Line 2",
+    "distance_km": 0.5331035542454731,
+    "cost_egp": null,
+    "path": [
+      [
+        31.24671499565747,
+        30.05483099552231
+      ],
+      [
+        31.24634585664171,
+        30.056205376185687
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_20",
+    "to": "metro_stop_44",
+    "type": "metro",
+    "name": "Metro Line 2",
+    "distance_km": 0.7979972183035323,
+    "cost_egp": null,
+    "path": [
       [
         31.24671499565747,
         30.05483099552231
@@ -1937435,10 +1937551,10 @@
   },
   {
     "from": "metro_stop_44",
-    "to": "metro_stop_21",
+    "to": "metro_stop_20",
     "type": "metro",
     "name": "Metro Line 2",
-    "distance_km": 0.6701668732328989,
+    "distance_km": 0.7979972183035323,
     "cost_egp": null,
     "path": [
       [
@@ -1937448,10 +1937564,6 @@
       [
         31.24671499565747,
         30.05483099552231
-      ],
-      [
-        31.24634585664171,
-        30.056205376185687
       ]
     ]
   },
@@ -1937693,10 +1937805,38 @@
   },
   {
     "from": "metro_stop_40",
+    "to": "metro_stop_203",
+    "type": "metro",
+    "name": "Metro Line 2",
+    "distance_km": 1.2250027866415372,
+    "cost_egp": null,
+    "path": [
+      [
+        31.200176637948303,
+        30.035868409930334
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_203",
+    "to": "metro_stop_40",
+    "type": "metro",
+    "name": "Metro Line 2",
+    "distance_km": 1.2250027866415372,
+    "cost_egp": null,
+    "path": [
+      [
+        31.200176637948303,
+        30.035868409930334
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_203",
     "to": "metro_stop_202",
     "type": "metro",
     "name": "Metro Line 2",
-    "distance_km": 0.4090086331666254,
+    "distance_km": 1.1823222484367455,
     "cost_egp": null,
     "path": [
       [
@@ -1937711,10 +1937851,10 @@
   },
   {
     "from": "metro_stop_202",
-    "to": "metro_stop_40",
+    "to": "metro_stop_203",
     "type": "metro",
     "name": "Metro Line 2",
-    "distance_km": 0.4090086331666254,
+    "distance_km": 1.1823222484367455,
     "cost_egp": null,
     "path": [
       [
@@ -1940085,10 +1940225,10 @@
   },
   {
     "from": "metro_stop_52",
-    "to": "metro_stop_56",
+    "to": "metro_stop_24",
     "type": "metro",
     "name": "Metro Line 3",
-    "distance_km": 1.9183098548087878,
+    "distance_km": 2.233777282137998,
     "cost_egp": null,
     "path": [
       [
@@ -1940139,6 +1940279,82 @@
         31.284752072258897,
         30.073065322962123
       ],
+      [
+        31.284078334881798,
+        30.072797018241516
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_24",
+    "to": "metro_stop_52",
+    "type": "metro",
+    "name": "Metro Line 3",
+    "distance_km": 2.233777282137998,
+    "cost_egp": null,
+    "path": [
+      [
+        31.284078334881798,
+        30.072797018241516
+      ],
+      [
+        31.284752072258897,
+        30.073065322962123
+      ],
+      [
+        31.285011995076303,
+        30.0730959169087
+      ],
+      [
+        31.28560987622967,
+        30.073088540833908
+      ],
+      [
+        31.28892282345899,
+        30.070977726157707
+      ],
+      [
+        31.289522464812023,
+        30.07055787662776
+      ],
+      [
+        31.289811640471527,
+        30.070417395930576
+      ],
+      [
+        31.29084093818122,
+        30.06940452675107
+      ],
+      [
+        31.291246035561613,
+        30.069230769898297
+      ],
+      [
+        31.2915899450488,
+        30.06916237356839
+      ],
+      [
+        31.292364768178174,
+        30.069202690522673
+      ],
+      [
+        31.29774377072073,
+        30.07214012848982
+      ],
+      [
+        31.300133535134535,
+        30.073008745115686
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_24",
+    "to": "metro_stop_56",
+    "type": "metro",
+    "name": "Metro Line 3",
+    "distance_km": 0.9009362216782228,
+    "cost_egp": null,
+    "path": [
       [
         31.284078334881798,
         30.072797018241516
@@ -1940155,10 +1940371,10 @@
   },
   {
     "from": "metro_stop_56",
-    "to": "metro_stop_52",
+    "to": "metro_stop_24",
     "type": "metro",
     "name": "Metro Line 3",
-    "distance_km": 1.9183098548087878,
+    "distance_km": 0.9009362216782228,
     "cost_egp": null,
     "path": [
       [
@@ -1940172,54 +1940388,6 @@
       [
         31.284078334881798,
         30.072797018241516
-      ],
-      [
-        31.284752072258897,
-        30.073065322962123
-      ],
-      [
-        31.285011995076303,
-        30.0730959169087
-      ],
-      [
-        31.28560987622967,
-        30.073088540833908
-      ],
-      [
-        31.28892282345899,
-        30.070977726157707
-      ],
-      [
-        31.289522464812023,
-        30.07055787662776
-      ],
-      [
-        31.289811640471527,
-        30.070417395930576
-      ],
-      [
-        31.29084093818122,
-        30.06940452675107
-      ],
-      [
-        31.291246035561613,
-        30.069230769898297
-      ],
-      [
-        31.2915899450488,
-        30.06916237356839
-      ],
-      [
-        31.292364768178174,
-        30.069202690522673
-      ],
-      [
-        31.29774377072073,
-        30.07214012848982
-      ],
-      [
-        31.300133535134535,
-        30.073008745115686
       ]
     ]
   },
@@ -1940461,10 +1940629,38 @@
   },
   {
     "from": "metro_stop_20",
+    "to": "metro_stop_21",
+    "type": "metro",
+    "name": "Metro Line 3",
+    "distance_km": 0.5331035542454731,
+    "cost_egp": null,
+    "path": [
+      [
+        31.23865917321742,
+        30.053426060316774
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_21",
+    "to": "metro_stop_20",
+    "type": "metro",
+    "name": "Metro Line 3",
+    "distance_km": 0.5331035542454731,
+    "cost_egp": null,
+    "path": [
+      [
+        31.23865917321742,
+        30.053426060316774
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_21",
     "to": "metro_stop_278",
     "type": "metro",
     "name": "Metro Line 3",
-    "distance_km": 0.6681016618852733,
+    "distance_km": 0.9741879820125405,
     "cost_egp": null,
     "path": [
       [
@@ -1940483,10 +1940679,10 @@
   },
   {
     "from": "metro_stop_278",
-    "to": "metro_stop_20",
+    "to": "metro_stop_21",
     "type": "metro",
     "name": "Metro Line 3",
-    "distance_km": 0.6681016618852733,
+    "distance_km": 0.9741879820125405,
     "cost_egp": null,
     "path": [
       [
@@ -1940647,6 +1940843,34 @@
     "type": "metro",
     "name": "Metro Line 3",
     "distance_km": 0.9117897321173649,
+    "cost_egp": null,
+    "path": [
+      [
+        31.212990351474872,
+        30.06684561478815
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_172",
+    "to": "metro_stop_196",
+    "type": "metro",
+    "name": "Metro Line 3",
+    "distance_km": 0.7221077636000033,
+    "cost_egp": null,
+    "path": [
+      [
+        31.212990351474872,
+        30.06684561478815
+      ]
+    ]
+  },
+  {
+    "from": "metro_stop_196",
+    "to": "metro_stop_172",
+    "type": "metro",
+    "name": "Metro Line 3",
+    "distance_km": 0.7221077636000033,
     "cost_egp": null,
     "path": [
       [
@@ -1944832,6 +1945056,42 @@
     ]
   },
   {
+    "from": "rail_stop_476",
+    "to": "rail_stop_512",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.09598198260989288,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.71658172537461,
+        29.88220599438645
+      ],
+      [
+        31.715590869288764,
+        29.882289655068988
+      ]
+    ]
+  },
+  {
+    "from": "rail_stop_512",
+    "to": "rail_stop_476",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.09598198260989288,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.715590869288764,
+        29.882289655068988
+      ],
+      [
+        31.71658172537461,
+        29.88220599438645
+      ]
+    ]
+  },
+  {
     "from": "rail_stop_106",
     "to": "bus_stop_24",
     "type": "walking",
@@ -1945620,6 +1945880,150 @@
       [
         31.200772162986116,
         30.060380053801836
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_22",
+    "to": "bus_stop_67",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.23246052864892164,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.229453,
+        30.14907
+      ],
+      [
+        31.231803,
+        30.149561
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_67",
+    "to": "bus_stop_22",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.23246052864892164,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.231803,
+        30.149561
+      ],
+      [
+        31.229453,
+        30.14907
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_33",
+    "to": "bus_stop_190",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.22651407319105682,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.32624,
+        30.13864
+      ],
+      [
+        31.327216,
+        30.140494
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_190",
+    "to": "bus_stop_33",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.22651407319105682,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.327216,
+        30.140494
+      ],
+      [
+        31.32624,
+        30.13864
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_98",
+    "to": "bus_stop_179",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.2631850970386611,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.338598,
+        30.068943
+      ],
+      [
+        31.33588,
+        30.06868
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_179",
+    "to": "bus_stop_98",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.2631850970386611,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.33588,
+        30.06868
+      ],
+      [
+        31.338598,
+        30.068943
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_161",
+    "to": "bus_stop_215",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.24562702547304027,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.32315,
+        30.13252
+      ],
+      [
+        31.322243468461018,
+        30.1304548450798
+      ]
+    ]
+  },
+  {
+    "from": "bus_stop_215",
+    "to": "bus_stop_161",
+    "type": "walking",
+    "name": "Walking Transfer",
+    "distance_km": 0.24562702547304027,
+    "cost_egp": 0,
+    "path": [
+      [
+        31.322243468461018,
+        30.1304548450798
+      ],
+      [
+        31.32315,
+        30.13252
       ]
     ]
   }

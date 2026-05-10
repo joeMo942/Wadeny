@@ -343,6 +343,7 @@
 .mode-bus { background: rgba(16, 185, 129, 0.2); color: #34d399; }
 .mode-walking { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
 .mode-bus_exit { background: rgba(251, 146, 60, 0.2); color: #fb923c; }
+.mode-hail { background: rgba(251, 191, 36, 0.15); color: #fbbf24; font-size: 0.55rem; }
 
 .phase-name {
   font-weight: 700;
