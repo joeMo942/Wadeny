@@ -1,0 +1,764 @@
+[
+  {
+    "id": "metro_stop_1",
+    "name": "Helwan",
+    "lat": 29.849207611389144,
+    "lng": 31.334426654161287,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_2",
+    "name": "Ain Helwan",
+    "lat": 29.862607311989297,
+    "lng": 31.32507417667179,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_3",
+    "name": "Helwan University",
+    "lat": 29.86946050099696,
+    "lng": 31.32009458929019,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_4",
+    "name": "Wadi Hof",
+    "lat": 29.879091902604873,
+    "lng": 31.313625182887336,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_5",
+    "name": "Hadayek Helwan",
+    "lat": 29.897202641740474,
+    "lng": 31.30409621729642,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_6",
+    "name": "El-Maasara",
+    "lat": 29.90639447695665,
+    "lng": 31.299664026134348,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_7",
+    "name": "Tora El-Asmant",
+    "lat": 29.92598322785584,
+    "lng": 31.287631223829738,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_8",
+    "name": "Kozzika",
+    "lat": 29.93647579174632,
+    "lng": 31.28153532608968,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_9",
+    "name": "Tora El-Balad",
+    "lat": 29.94676441522105,
+    "lng": 31.2729214419732,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_10",
+    "name": "Sakanat El-Maadi",
+    "lat": 29.953320477319213,
+    "lng": 31.262991526779093,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_11",
+    "name": "Maadi",
+    "lat": 29.96031038820087,
+    "lng": 31.25776048390066,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_12",
+    "name": "Hadayek El-Maadi",
+    "lat": 29.969816090254707,
+    "lng": 31.25089932814473,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_13",
+    "name": "Dar El-Salam",
+    "lat": 29.982097098272806,
+    "lng": 31.24221305094979,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_14",
+    "name": "El-Zahraa",
+    "lat": 29.99556481735506,
+    "lng": 31.231273864101258,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_15",
+    "name": "Mar Girgis",
+    "lat": 30.006167363684547,
+    "lng": 31.229602376287446,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_16",
+    "name": "El-Malek El-Saleh",
+    "lat": 30.017701936599234,
+    "lng": 31.23123633437031,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_17",
+    "name": "Al-Sayeda Zeinab",
+    "lat": 30.029214751251942,
+    "lng": 31.235465876801097,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_18",
+    "name": "Saad Zaghloul",
+    "lat": 30.035653770272464,
+    "lng": 31.237866954681117,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_19",
+    "name": "Sadat",
+    "lat": 30.04401211258369,
+    "lng": 31.23569619703363,
+    "lines": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_20",
+    "name": "Nasser",
+    "lat": 30.05341104936673,
+    "lng": 31.2386702924561,
+    "lines": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_21",
+    "name": "Orabi",
+    "lat": 30.05699517878941,
+    "lng": 31.242349201018627,
+    "lines": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_22",
+    "name": "Al-Shohadaa",
+    "lat": 30.061017031753885,
+    "lng": 31.245893278715776,
+    "lines": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_23",
+    "name": "Ghamra",
+    "lat": 30.068939788370308,
+    "lng": 31.264668825446197,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_24",
+    "name": "El-Demerdash",
+    "lat": 30.077247393976805,
+    "lng": 31.277828335713654,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_25",
+    "name": "Manshiet El-Sadr",
+    "lat": 30.081958281129936,
+    "lng": 31.287563143363965,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_26",
+    "name": "Kobri El-Qobba",
+    "lat": 30.08717764519584,
+    "lng": 31.294119034972418,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_27",
+    "name": "Saray El-Qobba",
+    "lat": 30.09769401989941,
+    "lng": 31.304494478818576,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_28",
+    "name": "Hadayeq El-Zaitoun",
+    "lat": 30.10590799569145,
+    "lng": 31.310477528493163,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_29",
+    "name": "Helmeyet El-Zaitoun",
+    "lat": 30.113251842530204,
+    "lng": 31.31399486255104,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_30",
+    "name": "El-Matareyya",
+    "lat": 30.120879770746093,
+    "lng": 31.313850154905488,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_31",
+    "name": "Ain Shams",
+    "lat": 30.131007603507282,
+    "lng": 31.31909900322969,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_32",
+    "name": "Ezbet El-Nakhl",
+    "lat": 30.139272517905788,
+    "lng": 31.324512166668836,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_33",
+    "name": "El-Marg",
+    "lat": 30.152107267663844,
+    "lng": 31.335813220966962,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_34",
+    "name": "New El-Marg",
+    "lat": 30.163506720089288,
+    "lng": 31.33837578763586,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_35",
+    "name": "El-Mounib",
+    "lat": 29.98163219694863,
+    "lng": 31.211646575723524,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_36",
+    "name": "Sakiat Mekki",
+    "lat": 29.995576549711306,
+    "lng": 31.20863550498712,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_37",
+    "name": "El-Giza",
+    "lat": 30.010673540869366,
+    "lng": 31.207107449292856,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_38",
+    "name": "Faisal",
+    "lat": 30.01754686144373,
+    "lng": 31.203974696287727,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_39",
+    "name": "Cairo University",
+    "lat": 30.02620052003016,
+    "lng": 31.201156449868886,
+    "lines": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_40",
+    "name": "Bohooth",
+    "lat": 30.035755113799688,
+    "lng": 31.20029831129876,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_41",
+    "name": "Dokki",
+    "lat": 30.038245046377693,
+    "lng": 31.21228949126662,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_42",
+    "name": "Opera",
+    "lat": 30.04188769148874,
+    "lng": 31.225022602063927,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_43",
+    "name": "Mohamed Naguib",
+    "lat": 30.045310113520202,
+    "lng": 31.244264818864067,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_44",
+    "name": "Attaba",
+    "lat": 30.052420144224065,
+    "lng": 31.246882081041722,
+    "lines": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_45",
+    "name": "Masarra",
+    "lat": 30.07088737845394,
+    "lng": 31.245072132276675,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_46",
+    "name": "Rod El Farag",
+    "lat": 30.08059005776041,
+    "lng": 31.24545857899622,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_47",
+    "name": "St. Teresa",
+    "lat": 30.08795459530437,
+    "lng": 31.245514247740296,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_48",
+    "name": "Khalafawy",
+    "lat": 30.097880406617175,
+    "lng": 31.245411261939598,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_49",
+    "name": "Mezallat",
+    "lat": 30.10391022107818,
+    "lng": 31.24605645330487,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_50",
+    "name": "Kolleyyet El-Zeraa",
+    "lat": 30.113691863988482,
+    "lng": 31.248669886019307,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_51",
+    "name": "Shubra El-Kheima",
+    "lat": 30.122569004495194,
+    "lng": 31.244804662946095,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_52",
+    "name": "Fair Zone",
+    "lat": 30.073115653581453,
+    "lng": 31.300546235015062,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_53",
+    "name": "Koleyet El-Banat",
+    "lat": 30.084147566878688,
+    "lng": 31.329105990087346,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_54",
+    "name": "Stadium",
+    "lat": 30.072843125608355,
+    "lng": 31.317250494577106,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_55",
+    "name": "Al-Ahram",
+    "lat": 30.091264037717703,
+    "lng": 31.32659893611856,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_56",
+    "name": "Abbassiya",
+    "lat": 30.069631058866655,
+    "lng": 31.28102213477659,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_57",
+    "name": "Abdou Pasha",
+    "lat": 30.064746044965453,
+    "lng": 31.27479844052523,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_58",
+    "name": "El-Geish",
+    "lat": 30.061755719201834,
+    "lng": 31.266928356366165,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_59",
+    "name": "Bab El-Shaaria",
+    "lat": 30.053862238831517,
+    "lng": 31.25606260984349,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_60",
+    "name": "Omm El-Misryeen",
+    "lat": 30.00599033216389,
+    "lng": 31.207959499714875,
+    "lines": [
+      2
+    ]
+  },
+  {
+    "id": "metro_stop_87",
+    "name": "Hammamat El-Qobba",
+    "lat": 30.091155002463566,
+    "lng": 31.299031391881027,
+    "lines": [
+      1
+    ]
+  },
+  {
+    "id": "metro_stop_129",
+    "name": "Haroun",
+    "lat": 30.101347596370946,
+    "lng": 31.333217479161092,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_131",
+    "name": "Shams Club",
+    "lat": 30.12532466231819,
+    "lng": 31.348973324492288,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_133",
+    "name": "Alf Maskan",
+    "lat": 30.11897652975382,
+    "lng": 31.340183731785373,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_137",
+    "name": "Omar Ibn El Khataab",
+    "lat": 30.1404102,
+    "lng": 31.3942126,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_139",
+    "name": "Kebaa",
+    "lat": 30.13478369561398,
+    "lng": 31.38384045273248,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_143",
+    "name": "Nozha 1",
+    "lat": 30.127880198847727,
+    "lng": 31.360197679306037,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_145",
+    "name": "Adly Mansour",
+    "lat": 30.147033147023315,
+    "lng": 31.421374539288358,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_141",
+    "name": "Hesham Barakat",
+    "lat": 30.13105051434825,
+    "lng": 31.37304312458407,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_135",
+    "name": "Hikestep",
+    "lat": 30.143502630182034,
+    "lng": 31.40473770936355,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_148",
+    "name": "Heliopolis",
+    "lat": 30.108338727529706,
+    "lng": 31.338322509381594,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_223",
+    "name": "Kit Kat",
+    "lat": 30.066839007031515,
+    "lng": 31.21300835276339,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_278",
+    "name": "Maspero",
+    "lat": 30.05583139366698,
+    "lng": 31.23231671698514,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_275",
+    "name": "Safaa Hegazy",
+    "lat": 30.062504813657807,
+    "lng": 31.22255913401939,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_169",
+    "name": "Al Bohi",
+    "lat": 30.082378958575344,
+    "lng": 31.210617679493946,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_175",
+    "name": "Al Tawfiqeyya",
+    "lat": 30.062145061006174,
+    "lng": 31.207245958272996,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_194",
+    "name": "Wadi Al Nile",
+    "lat": 30.05646766685695,
+    "lng": 31.20125281978872,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_202",
+    "name": "Boulaq Dakrour",
+    "lat": 30.03525765057466,
+    "lng": 31.19608848816537,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_203",
+    "name": "Arab Leauge",
+    "lat": 30.04586530386787,
+    "lng": 31.19524290736702,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_168",
+    "name": "Qawmeya Arabiya",
+    "lat": 30.093215342886573,
+    "lng": 31.209121251717775,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_170",
+    "name": "Road Al Farag Axis",
+    "lat": 30.10181405664525,
+    "lng": 31.184244491350807,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_171",
+    "name": "Al Daaery",
+    "lat": 30.09635874843795,
+    "lng": 31.200133225213573,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_172",
+    "name": "Sudan",
+    "lat": 30.070055978887112,
+    "lng": 31.204752683285303,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "id": "metro_stop_196",
+    "name": "Imbaba",
+    "lat": 30.076089727950176,
+    "lng": 31.20752765320759,
+    "lines": [
+      3
+    ]
+  }
+]

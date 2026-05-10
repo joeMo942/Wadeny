@@ -1,0 +1,4626 @@
+[
+  {
+    "id": "metro_stop_1",
+    "name": "Helwan",
+    "lat": 29.849207611389144,
+    "lng": 31.334426654161287,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_2",
+    "name": "Ain Helwan",
+    "lat": 29.862607311989297,
+    "lng": 31.32507417667179,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_3",
+    "name": "Helwan University",
+    "lat": 29.86946050099696,
+    "lng": 31.32009458929019,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_4",
+    "name": "Wadi Hof",
+    "lat": 29.879091902604873,
+    "lng": 31.313625182887336,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_5",
+    "name": "Hadayek Helwan",
+    "lat": 29.897202641740474,
+    "lng": 31.30409621729642,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_6",
+    "name": "El-Maasara",
+    "lat": 29.90639447695665,
+    "lng": 31.299664026134348,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_7",
+    "name": "Tora El-Asmant",
+    "lat": 29.92598322785584,
+    "lng": 31.287631223829738,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_8",
+    "name": "Kozzika",
+    "lat": 29.93647579174632,
+    "lng": 31.28153532608968,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_9",
+    "name": "Tora El-Balad",
+    "lat": 29.94676441522105,
+    "lng": 31.2729214419732,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_10",
+    "name": "Sakanat El-Maadi",
+    "lat": 29.953320477319213,
+    "lng": 31.262991526779093,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_11",
+    "name": "Maadi",
+    "lat": 29.96031038820087,
+    "lng": 31.25776048390066,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_12",
+    "name": "Hadayek El-Maadi",
+    "lat": 29.969816090254707,
+    "lng": 31.25089932814473,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_13",
+    "name": "Dar El-Salam",
+    "lat": 29.982097098272806,
+    "lng": 31.24221305094979,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_14",
+    "name": "El-Zahraa",
+    "lat": 29.99556481735506,
+    "lng": 31.231273864101258,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_15",
+    "name": "Mar Girgis",
+    "lat": 30.006167363684547,
+    "lng": 31.229602376287446,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_16",
+    "name": "El-Malek El-Saleh",
+    "lat": 30.017701936599234,
+    "lng": 31.23123633437031,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_17",
+    "name": "Al-Sayeda Zeinab",
+    "lat": 30.029214751251942,
+    "lng": 31.235465876801097,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_18",
+    "name": "Saad Zaghloul",
+    "lat": 30.035653770272464,
+    "lng": 31.237866954681117,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_19",
+    "name": "Sadat",
+    "lat": 30.04401211258369,
+    "lng": 31.23569619703363,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_20",
+    "name": "Nasser",
+    "lat": 30.05341104936673,
+    "lng": 31.2386702924561,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_21",
+    "name": "Orabi",
+    "lat": 30.05699517878941,
+    "lng": 31.242349201018627,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_22",
+    "name": "Al-Shohadaa",
+    "lat": 30.061017031753885,
+    "lng": 31.245893278715776,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_23",
+    "name": "Ghamra",
+    "lat": 30.068939788370308,
+    "lng": 31.264668825446197,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_24",
+    "name": "El-Demerdash",
+    "lat": 30.077247393976805,
+    "lng": 31.277828335713654,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_25",
+    "name": "Manshiet El-Sadr",
+    "lat": 30.081958281129936,
+    "lng": 31.287563143363965,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_26",
+    "name": "Kobri El-Qobba",
+    "lat": 30.08717764519584,
+    "lng": 31.294119034972418,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_27",
+    "name": "Saray El-Qobba",
+    "lat": 30.09769401989941,
+    "lng": 31.304494478818576,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_28",
+    "name": "Hadayeq El-Zaitoun",
+    "lat": 30.10590799569145,
+    "lng": 31.310477528493163,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_29",
+    "name": "Helmeyet El-Zaitoun",
+    "lat": 30.113251842530204,
+    "lng": 31.31399486255104,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_30",
+    "name": "El-Matareyya",
+    "lat": 30.120879770746093,
+    "lng": 31.313850154905488,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_31",
+    "name": "Ain Shams",
+    "lat": 30.131007603507282,
+    "lng": 31.31909900322969,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_32",
+    "name": "Ezbet El-Nakhl",
+    "lat": 30.139272517905788,
+    "lng": 31.324512166668836,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_33",
+    "name": "El-Marg",
+    "lat": 30.152107267663844,
+    "lng": 31.335813220966962,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_34",
+    "name": "New El-Marg",
+    "lat": 30.163506720089288,
+    "lng": 31.33837578763586,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_35",
+    "name": "El-Mounib",
+    "lat": 29.98163219694863,
+    "lng": 31.211646575723524,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_36",
+    "name": "Sakiat Mekki",
+    "lat": 29.995576549711306,
+    "lng": 31.20863550498712,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_37",
+    "name": "El-Giza",
+    "lat": 30.010673540869366,
+    "lng": 31.207107449292856,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_38",
+    "name": "Faisal",
+    "lat": 30.01754686144373,
+    "lng": 31.203974696287727,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_39",
+    "name": "Cairo University",
+    "lat": 30.02620052003016,
+    "lng": 31.201156449868886,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_40",
+    "name": "Bohooth",
+    "lat": 30.035755113799688,
+    "lng": 31.20029831129876,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_41",
+    "name": "Dokki",
+    "lat": 30.038245046377693,
+    "lng": 31.21228949126662,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_42",
+    "name": "Opera",
+    "lat": 30.04188769148874,
+    "lng": 31.225022602063927,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_43",
+    "name": "Mohamed Naguib",
+    "lat": 30.045310113520202,
+    "lng": 31.244264818864067,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_44",
+    "name": "Attaba",
+    "lat": 30.052420144224065,
+    "lng": 31.246882081041722,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_45",
+    "name": "Masarra",
+    "lat": 30.07088737845394,
+    "lng": 31.245072132276675,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_46",
+    "name": "Rod El Farag",
+    "lat": 30.08059005776041,
+    "lng": 31.24545857899622,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_47",
+    "name": "St. Teresa",
+    "lat": 30.08795459530437,
+    "lng": 31.245514247740296,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_48",
+    "name": "Khalafawy",
+    "lat": 30.097880406617175,
+    "lng": 31.245411261939598,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_49",
+    "name": "Mezallat",
+    "lat": 30.10391022107818,
+    "lng": 31.24605645330487,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_50",
+    "name": "Kolleyyet El-Zeraa",
+    "lat": 30.113691863988482,
+    "lng": 31.248669886019307,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_51",
+    "name": "Shubra El-Kheima",
+    "lat": 30.122569004495194,
+    "lng": 31.244804662946095,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_52",
+    "name": "Fair Zone",
+    "lat": 30.073115653581453,
+    "lng": 31.300546235015062,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_53",
+    "name": "Koleyet El-Banat",
+    "lat": 30.084147566878688,
+    "lng": 31.329105990087346,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_54",
+    "name": "Stadium",
+    "lat": 30.072843125608355,
+    "lng": 31.317250494577106,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_55",
+    "name": "Al-Ahram",
+    "lat": 30.091264037717703,
+    "lng": 31.32659893611856,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_56",
+    "name": "Abbassiya",
+    "lat": 30.069631058866655,
+    "lng": 31.28102213477659,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_57",
+    "name": "Abdou Pasha",
+    "lat": 30.064746044965453,
+    "lng": 31.27479844052523,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_58",
+    "name": "El-Geish",
+    "lat": 30.061755719201834,
+    "lng": 31.266928356366165,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_59",
+    "name": "Bab El-Shaaria",
+    "lat": 30.053862238831517,
+    "lng": 31.25606260984349,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_60",
+    "name": "Omm El-Misryeen",
+    "lat": 30.00599033216389,
+    "lng": 31.207959499714875,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_61",
+    "name": "Helwan",
+    "lat": 29.84914634714805,
+    "lng": 31.33410853276225,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_62",
+    "name": "Ain Helwan",
+    "lat": 29.862597003172006,
+    "lng": 31.32502303424733,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_63",
+    "name": "Helwan University",
+    "lat": 29.869444400328515,
+    "lng": 31.320042201269043,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_64",
+    "name": "Wadi Hof",
+    "lat": 29.879082352385847,
+    "lng": 31.31358312779722,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_65",
+    "name": "Hadayek Helwan",
+    "lat": 29.897186494682767,
+    "lng": 31.30403428306754,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_66",
+    "name": "El-Maasara",
+    "lat": 29.906367940322625,
+    "lng": 31.299532114352765,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_67",
+    "name": "Tora El-Asmant",
+    "lat": 29.92598265808241,
+    "lng": 31.28760049465532,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_68",
+    "name": "Kozzika",
+    "lat": 29.93646934724611,
+    "lng": 31.281496782342437,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_69",
+    "name": "Tora El-Balad",
+    "lat": 29.946704731439194,
+    "lng": 31.272857495359396,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_70",
+    "name": "Sakanat El-Maadi",
+    "lat": 29.953300866486103,
+    "lng": 31.2629560383864,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_71",
+    "name": "Maadi",
+    "lat": 29.960293332427153,
+    "lng": 31.25772103367139,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_72",
+    "name": "Hadayek El-Maadi",
+    "lat": 29.969801164853617,
+    "lng": 31.250856948875825,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_73",
+    "name": "Dar El-Salam",
+    "lat": 29.98204125305389,
+    "lng": 31.24213409346027,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_74",
+    "name": "El-Zahraa",
+    "lat": 29.995538205219997,
+    "lng": 31.231235189093308,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_75",
+    "name": "Mar Girgis",
+    "lat": 30.00617047670444,
+    "lng": 31.229554490172248,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_76",
+    "name": "El-Malek El-Saleh",
+    "lat": 30.017711680367228,
+    "lng": 31.23118190982651,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_77",
+    "name": "Al-Sayeda Zeinab",
+    "lat": 30.029293474558415,
+    "lng": 31.2353285646519,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_78",
+    "name": "Saad Zaghloul",
+    "lat": 30.03566796087834,
+    "lng": 31.237807820723994,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_79",
+    "name": "Sadat",
+    "lat": 30.04383457425608,
+    "lng": 31.23572270506619,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_81",
+    "name": "Orabi",
+    "lat": 30.05702175512958,
+    "lng": 31.242317093327674,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_82",
+    "name": "Al-Shohadaa",
+    "lat": 30.06101165684708,
+    "lng": 31.24583448123529,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_83",
+    "name": "Ghamra",
+    "lat": 30.06897581676183,
+    "lng": 31.264656055653045,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_84",
+    "name": "El-Demerdash",
+    "lat": 30.077273667627733,
+    "lng": 31.27781512949885,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_85",
+    "name": "Manshiet El-Sadr",
+    "lat": 30.081985210605765,
+    "lng": 31.287534483841434,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_86",
+    "name": "Kobri El-Qobba",
+    "lat": 30.087208660467457,
+    "lng": 31.29408847493361,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_87",
+    "name": "Hammamat El-Qobba",
+    "lat": 30.091155002463566,
+    "lng": 31.299031391881027,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_88",
+    "name": "Saray El-Qobba",
+    "lat": 30.097717146303445,
+    "lng": 31.30446397047951,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_89",
+    "name": "Hadayeq El-Zaitoun",
+    "lat": 30.105936564753364,
+    "lng": 31.310435733629507,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_90",
+    "name": "Helmeyet El-Zaitoun",
+    "lat": 30.113255424091808,
+    "lng": 31.31394258763929,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_91",
+    "name": "El-Matareyya",
+    "lat": 30.120896985605423,
+    "lng": 31.313700724530037,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_92",
+    "name": "Ain Shams",
+    "lat": 30.131042361299265,
+    "lng": 31.319029270031805,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_93",
+    "name": "Ezbet El-Nakhl",
+    "lat": 30.139302741181098,
+    "lng": 31.324487382696095,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_94",
+    "name": "El-Marg",
+    "lat": 30.15211739414948,
+    "lng": 31.335738643956066,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_95",
+    "name": "New El-Marg",
+    "lat": 30.1635690948086,
+    "lng": 31.33822441901029,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_96",
+    "name": "El-Mounib",
+    "lat": 29.98161046320033,
+    "lng": 31.21154471207719,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_97",
+    "name": "Sakiat Mekki",
+    "lat": 29.9955686453925,
+    "lng": 31.208583584161214,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_98",
+    "name": "El-Giza",
+    "lat": 30.01065632605146,
+    "lng": 31.20706494458486,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_99",
+    "name": "Faisal",
+    "lat": 30.01753783979067,
+    "lng": 31.203927405496525,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_100",
+    "name": "Cairo University",
+    "lat": 30.02618196882497,
+    "lng": 31.201120553428915,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_101",
+    "name": "Bohooth",
+    "lat": 30.035892579285463,
+    "lng": 31.200268062398262,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_102",
+    "name": "Dokki",
+    "lat": 30.038498738247384,
+    "lng": 31.212181919393053,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_103",
+    "name": "Opera",
+    "lat": 30.041947747224217,
+    "lng": 31.224979413995325,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_104",
+    "name": "Mohamed Naguib",
+    "lat": 30.045319218536893,
+    "lng": 31.244212947905154,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_105",
+    "name": "Attaba",
+    "lat": 30.05242301309027,
+    "lng": 31.246840849026135,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_106",
+    "name": "Masarra",
+    "lat": 30.070887018617462,
+    "lng": 31.245031775686467,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_107",
+    "name": "Rod El Farag",
+    "lat": 30.080588909361392,
+    "lng": 31.245425463800174,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_108",
+    "name": "St. Teresa",
+    "lat": 30.087948414405773,
+    "lng": 31.24547940507942,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_109",
+    "name": "Khalafawy",
+    "lat": 30.097885060102957,
+    "lng": 31.24537727883162,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_110",
+    "name": "Mezallat",
+    "lat": 30.103921867160246,
+    "lng": 31.246039575916353,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_111",
+    "name": "Kolleyyet El-Zeraa",
+    "lat": 30.113702544396467,
+    "lng": 31.248636608452816,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_112",
+    "name": "Shubra El-Kheima",
+    "lat": 30.12255097484414,
+    "lng": 31.24477240709656,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_113",
+    "name": "Fair Zone",
+    "lat": 30.073139739679288,
+    "lng": 31.30053020267432,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_114",
+    "name": "Koleyet El-Banat",
+    "lat": 30.0841601859383,
+    "lng": 31.329077319616786,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_115",
+    "name": "Stadium",
+    "lat": 30.07286581325738,
+    "lng": 31.31723255102425,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_116",
+    "name": "Al-Ahram",
+    "lat": 30.091251206521754,
+    "lng": 31.326571419369312,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_117",
+    "name": "Abbassiya",
+    "lat": 30.0696450004233,
+    "lng": 31.280995006113262,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_118",
+    "name": "Abdou Pasha",
+    "lat": 30.0647700645299,
+    "lng": 31.274784725194078,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_119",
+    "name": "El-Geish",
+    "lat": 30.061777091963876,
+    "lng": 31.26690946661129,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_120",
+    "name": "Bab El-Shaaria",
+    "lat": 30.053879983862025,
+    "lng": 31.25603817306561,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_121",
+    "name": "Omm El-Misryeen",
+    "lat": 30.005983191359014,
+    "lng": 31.207886471702118,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_122",
+    "name": "Hammamat El-Qobba",
+    "lat": 30.091198338032783,
+    "lng": 31.299031937134455,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_124",
+    "name": "Al-Shohadaa",
+    "lat": 30.061726759112094,
+    "lng": 31.246210728280015,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_125",
+    "name": "Attaba",
+    "lat": 30.053378573379053,
+    "lng": 31.247650760252416,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_126",
+    "name": "Attaba",
+    "lat": 30.053403159057645,
+    "lng": 31.247663663601074,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_127",
+    "name": "Sadat",
+    "lat": 30.04391977685966,
+    "lng": 31.23559154326747,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_128",
+    "name": "Sadat",
+    "lat": 30.04389955758051,
+    "lng": 31.235837251943146,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_129",
+    "name": "Haroun",
+    "lat": 30.101347596370946,
+    "lng": 31.333217479161092,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_130",
+    "name": "Haroun",
+    "lat": 30.1013623981203,
+    "lng": 31.33302277430964,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_131",
+    "name": "Shams Club",
+    "lat": 30.12532466231819,
+    "lng": 31.348973324492288,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_132",
+    "name": "Shams Club",
+    "lat": 30.125442220661505,
+    "lng": 31.348870906771978,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_133",
+    "name": "Alf Maskan",
+    "lat": 30.11897652975382,
+    "lng": 31.340183731785373,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_134",
+    "name": "Alf Maskan",
+    "lat": 30.119023173519725,
+    "lng": 31.340081751338918,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_137",
+    "name": "Omar Ibn El Khataab",
+    "lat": 30.1404102,
+    "lng": 31.3942126,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_138",
+    "name": "Omar Ibn El Khataab",
+    "lat": 30.1401873,
+    "lng": 31.3940955,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_139",
+    "name": "Kebaa",
+    "lat": 30.13478369561398,
+    "lng": 31.38384045273248,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_140",
+    "name": "Kebaa",
+    "lat": 30.134591960834047,
+    "lng": 31.383925542138915,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_143",
+    "name": "Nozha 1",
+    "lat": 30.127880198847727,
+    "lng": 31.360197679306037,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_144",
+    "name": "Nozha 1",
+    "lat": 30.128313860131556,
+    "lng": 31.360073776082086,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_145",
+    "name": "Adly Mansour",
+    "lat": 30.147033147023315,
+    "lng": 31.421374539288358,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_146",
+    "name": "Adly Mansour",
+    "lat": 30.1468755568159,
+    "lng": 31.42137103728375,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_123",
+    "name": "Al-Shohadaa",
+    "lat": 30.06170899155151,
+    "lng": 31.24616453379819,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_141",
+    "name": "Hesham Barakat",
+    "lat": 30.13105051434825,
+    "lng": 31.37304312458407,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_142",
+    "name": "Hesham Barakat",
+    "lat": 30.13086775058518,
+    "lng": 31.37311146728965,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_135",
+    "name": "Hikestep",
+    "lat": 30.143502630182034,
+    "lng": 31.40473770936355,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_136",
+    "name": "Hikestep",
+    "lat": 30.143340926785022,
+    "lng": 31.40475520073185,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_148",
+    "name": "Heliopolis",
+    "lat": 30.108338727529706,
+    "lng": 31.338322509381594,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_147",
+    "name": "Heliopolis",
+    "lat": 30.108466908307538,
+    "lng": 31.33824408584403,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_223",
+    "name": "Kit Kat",
+    "lat": 30.066839007031515,
+    "lng": 31.21300835276339,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_278",
+    "name": "Maspero",
+    "lat": 30.05583139366698,
+    "lng": 31.23231671698514,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_80",
+    "name": "Nasser",
+    "lat": 30.05343060337058,
+    "lng": 31.238648295191563,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_275",
+    "name": "Safaa Hegazy",
+    "lat": 30.062504813657807,
+    "lng": 31.22255913401939,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_151",
+    "name": "Kit Kat",
+    "lat": 30.066767510617375,
+    "lng": 31.212989560226863,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_169",
+    "name": "Al Bohi",
+    "lat": 30.082378958575344,
+    "lng": 31.210617679493946,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_175",
+    "name": "Al Tawfiqeyya",
+    "lat": 30.062145061006174,
+    "lng": 31.207245958272996,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_194",
+    "name": "Wadi Al Nile",
+    "lat": 30.05646766685695,
+    "lng": 31.20125281978872,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_197",
+    "name": "Al Tawfiqeyya",
+    "lat": 30.06215402469528,
+    "lng": 31.20722523431483,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_199",
+    "name": "Al Bohi",
+    "lat": 30.082386212807013,
+    "lng": 31.21055722696839,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_202",
+    "name": "Boulaq Dakrour",
+    "lat": 30.03525765057466,
+    "lng": 31.19608848816537,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_203",
+    "name": "Arab Leauge",
+    "lat": 30.04586530386787,
+    "lng": 31.19524290736702,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_257",
+    "name": "Boulaq Dakrour",
+    "lat": 30.03525466403458,
+    "lng": 31.195995230353848,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_258",
+    "name": "Arab Leauge",
+    "lat": 30.045869293999313,
+    "lng": 31.1951323795904,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_287",
+    "name": "Wadi Al Nile",
+    "lat": 30.056503544872097,
+    "lng": 31.201146897336123,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_168",
+    "name": "Qawmeya Arabiya",
+    "lat": 30.093215342886573,
+    "lng": 31.209121251717775,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_170",
+    "name": "Road Al Farag Axis",
+    "lat": 30.10181405664525,
+    "lng": 31.184244491350807,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_171",
+    "name": "Al Daaery",
+    "lat": 30.09635874843795,
+    "lng": 31.200133225213573,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_172",
+    "name": "Sudan",
+    "lat": 30.070055978887112,
+    "lng": 31.204752683285303,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_195",
+    "name": "Sudan",
+    "lat": 30.06997507433703,
+    "lng": 31.20466245042813,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_196",
+    "name": "Imbaba",
+    "lat": 30.076089727950176,
+    "lng": 31.20752765320759,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_198",
+    "name": "Qawmeya Arabiya",
+    "lat": 30.093064208824643,
+    "lng": 31.209067088026277,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_200",
+    "name": "Road Al Farag Axis",
+    "lat": 30.101823309651657,
+    "lng": 31.184075293519328,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_201",
+    "name": "Al Daaery",
+    "lat": 30.096208056619286,
+    "lng": 31.200043338865598,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_276",
+    "name": "Imbaba",
+    "lat": 30.075910153168454,
+    "lng": 31.20759609077162,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_149",
+    "name": "Maspero",
+    "lat": 30.05573841154803,
+    "lng": 31.232262789334946,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "metro_stop_150",
+    "name": "Safaa Hegazy",
+    "lat": 30.06247137084837,
+    "lng": 31.222521328419887,
+    "type": "metro_stop",
+    "project": "metro_stop"
+  },
+  {
+    "id": "rail_stop_614",
+    "name": "Ring Road",
+    "lat": 30.16099167599019,
+    "lng": 31.303290970433686,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_618",
+    "name": "Mostorod",
+    "lat": 30.130216975493465,
+    "lng": 31.290750206746687,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_619",
+    "name": "Ezbet El Rayes",
+    "lat": 30.1232735277157,
+    "lng": 31.28828486385735,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_615",
+    "name": "El Waily",
+    "lat": 30.09276933566034,
+    "lng": 31.27624341015087,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_616",
+    "name": "Police Club",
+    "lat": 30.053936617379403,
+    "lng": 31.278369622905103,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_609",
+    "name": "El Azhar Park",
+    "lat": 30.03977858538855,
+    "lng": 31.266055090574405,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_617",
+    "name": "Magra El Oyoun",
+    "lat": 30.013257773407812,
+    "lng": 31.25288792594803,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_610",
+    "name": "Al Mahgar",
+    "lat": 29.993928303396633,
+    "lng": 31.27117095692612,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_611",
+    "name": "El Basateen",
+    "lat": 29.988548825645417,
+    "lng": 31.271621221586077,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_612",
+    "name": "Olympic Center",
+    "lat": 29.97245333774946,
+    "lng": 31.27089538279129,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_613",
+    "name": "East Maadi",
+    "lat": 29.959677159173083,
+    "lng": 31.270372480422694,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_621",
+    "name": "Maarij City",
+    "lat": 29.962902955285283,
+    "lng": 31.28834994734091,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_622",
+    "name": "Wadi Degla",
+    "lat": 29.961414207414403,
+    "lng": 31.313076651301962,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_623",
+    "name": "Zahraa El Maadi",
+    "lat": 29.96448673203323,
+    "lng": 31.329744877475513,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_624",
+    "name": "El Katameya",
+    "lat": 29.967740109555148,
+    "lng": 31.346961740715628,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_625",
+    "name": "New Maadi",
+    "lat": 29.969342027898794,
+    "lng": 31.362326901586695,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_524",
+    "name": "Nativity Cathedral",
+    "lat": 29.979351507825413,
+    "lng": 31.71564527331633,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_626",
+    "name": "Hadaek El Ashgar",
+    "lat": 29.985385625540633,
+    "lng": 31.071461629330624,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_627",
+    "name": "Hadaek Al Ahram",
+    "lat": 29.98892757085618,
+    "lng": 31.098882722928305,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_628",
+    "name": "El Nasr",
+    "lat": 29.99112621766763,
+    "lng": 31.111658979690457,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_629",
+    "name": "Grand Egyptian Museum",
+    "lat": 29.994646780752994,
+    "lng": 31.123071899322067,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_630",
+    "name": "El Remaya",
+    "lat": 29.98810830206468,
+    "lng": 31.130651662765526,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_631",
+    "name": "Al Ahramat",
+    "lat": 29.98573065052533,
+    "lng": 31.13850748632466,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_632",
+    "name": "El Maryotia",
+    "lat": 29.99040474347582,
+    "lng": 31.150796657779594,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_633",
+    "name": "El Arish",
+    "lat": 29.993984780821997,
+    "lng": 31.16020084356445,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_634",
+    "name": "El Matba'a",
+    "lat": 29.997795082390905,
+    "lng": 31.170400965351355,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_635",
+    "name": "El Talbeya",
+    "lat": 30.000676315481623,
+    "lng": 31.17804689079093,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_636",
+    "name": "Madkour",
+    "lat": 30.00395374546222,
+    "lng": 31.186746181602754,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_637",
+    "name": "El Mesaha",
+    "lat": 30.007176038360246,
+    "lng": 31.19519757201518,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_638",
+    "name": "Giza Square",
+    "lat": 30.015397891160315,
+    "lng": 31.21401784695863,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_639",
+    "name": "El Rawda",
+    "lat": 30.015910117164808,
+    "lng": 31.224377207495575,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_640",
+    "name": "El Malek El Saleh",
+    "lat": 30.0162398703108,
+    "lng": 31.231966800202457,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_641",
+    "name": "El Fustat",
+    "lat": 30.014773962592063,
+    "lng": 31.24534933365632,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_642",
+    "name": "Hadaek El Ashgar",
+    "lat": 29.985348689704626,
+    "lng": 31.07147698328836,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_643",
+    "name": "Hadaek Al Ahram",
+    "lat": 29.988887576987477,
+    "lng": 31.098882022595408,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_644",
+    "name": "El Nasr",
+    "lat": 29.991087959046908,
+    "lng": 31.11167065349341,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_645",
+    "name": "Grand Egyptian Museum",
+    "lat": 29.99461629283676,
+    "lng": 31.123046005559036,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_646",
+    "name": "El Remaya",
+    "lat": 29.98807121669773,
+    "lng": 31.130636673584167,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_647",
+    "name": "Al Ahramat",
+    "lat": 29.985693224562834,
+    "lng": 31.13852160359534,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_648",
+    "name": "El Maryotia",
+    "lat": 29.990367315951097,
+    "lng": 31.150810770907984,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_649",
+    "name": "El Arish",
+    "lat": 29.993947361732957,
+    "lng": 31.160214979043765,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_650",
+    "name": "El Matba'a",
+    "lat": 29.997757652319095,
+    "lng": 31.170415071723117,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_651",
+    "name": "El Talbeya",
+    "lat": 30.000638884419583,
+    "lng": 31.178060994534917,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_652",
+    "name": "Madkour",
+    "lat": 30.003916313273084,
+    "lng": 31.186760282355095,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_653",
+    "name": "El Mesaha",
+    "lat": 30.007138617085957,
+    "lng": 31.195211701708406,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_654",
+    "name": "Giza Square",
+    "lat": 30.01535833584359,
+    "lng": 31.214023794808565,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_655",
+    "name": "El Rawda",
+    "lat": 30.01587013416851,
+    "lng": 31.224376041302254,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_656",
+    "name": "El Malek El Saleh",
+    "lat": 30.016199883607023,
+    "lng": 31.231967831474,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_657",
+    "name": "El Fustat",
+    "lat": 30.014734142218472,
+    "lng": 31.245345547121342,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_658",
+    "name": "Giza",
+    "lat": 30.0114699045,
+    "lng": 31.206807327699998,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_659",
+    "name": "Giza",
+    "lat": 30.01143222297327,
+    "lng": 31.206821813077884,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_425",
+    "name": "Alexandria",
+    "lat": 31.18363321138534,
+    "lng": 29.915003931686677,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_454",
+    "name": "New Aswan",
+    "lat": 24.165990561958054,
+    "lng": 32.83859148770323,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_456",
+    "name": "Safaga",
+    "lat": 26.741315377530967,
+    "lng": 33.940628712573016,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_457",
+    "name": "Damanhur",
+    "lat": 31.033787012363184,
+    "lng": 30.46284528962413,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_458",
+    "name": "Kafr El Sheikh",
+    "lat": 31.1170362511589,
+    "lng": 30.946738641082828,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_459",
+    "name": "Mansoura",
+    "lat": 31.0339315799975,
+    "lng": 31.38431939069756,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_461",
+    "name": "Port Said",
+    "lat": 31.25848125798501,
+    "lng": 32.30057776258946,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_660",
+    "name": "Cairo Airport",
+    "lat": 30.111946724045037,
+    "lng": 31.393351923377935,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_661",
+    "name": "Cairo Airport",
+    "lat": 30.11202555297359,
+    "lng": 31.393338285195387,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_460",
+    "name": "Damietta",
+    "lat": 31.41605997937973,
+    "lng": 31.829388923866222,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_431",
+    "name": "Al Wastah",
+    "lat": 29.47829899066031,
+    "lng": 30.980413563610888,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_433",
+    "name": "Beni Suef",
+    "lat": 29.271228694221257,
+    "lng": 30.928833146402425,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_434",
+    "name": "Al Fishn",
+    "lat": 29.06986143467012,
+    "lng": 30.81224731075938,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_435",
+    "name": "Al Odwa",
+    "lat": 28.719406678183574,
+    "lng": 30.62341221984897,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_436",
+    "name": "Beni Mazar",
+    "lat": 28.528092700550694,
+    "lng": 30.586827987857095,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_437",
+    "name": "Samalut",
+    "lat": 28.36723472377739,
+    "lng": 30.545984879231,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_438",
+    "name": "Minya",
+    "lat": 28.101933861398003,
+    "lng": 30.50659784742162,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_439",
+    "name": "Mallawi",
+    "lat": 27.76915321572135,
+    "lng": 30.56222364874969,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_443",
+    "name": "Asyut",
+    "lat": 27.052296992212757,
+    "lng": 30.989030574553574,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_444",
+    "name": "Tima",
+    "lat": 26.79113246289547,
+    "lng": 31.12801317089799,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_445",
+    "name": "Sohag",
+    "lat": 26.255032935792073,
+    "lng": 31.548565941287066,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_446",
+    "name": "Nagaa Hamadi",
+    "lat": 25.916648191476543,
+    "lng": 32.02954355528815,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_450",
+    "name": "Esna",
+    "lat": 25.166928660013316,
+    "lng": 32.50662164068299,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_451",
+    "name": "Idfu",
+    "lat": 24.894953708818342,
+    "lng": 32.619166676659354,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_452",
+    "name": "Al Kalabsha",
+    "lat": 24.571820465433998,
+    "lng": 32.71345927188969,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_453",
+    "name": "Kom Imbo",
+    "lat": 24.41201418434886,
+    "lng": 32.74672722173069,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_455",
+    "name": "Abu Simbel",
+    "lat": 23.983860855437005,
+    "lng": 32.81958026514386,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_462",
+    "name": "Qena",
+    "lat": 25.427025812779004,
+    "lng": 32.37937986810696,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_447",
+    "name": "Qena",
+    "lat": 25.771977522269438,
+    "lng": 32.56283433468576,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_464",
+    "name": "Qena",
+    "lat": 26.208616044594862,
+    "lng": 32.74156244922028,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_465",
+    "name": "Qena",
+    "lat": 25.937162404669277,
+    "lng": 32.68017567607159,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_463",
+    "name": "Abu Simbel",
+    "lat": 24.068532770276196,
+    "lng": 32.78355961628961,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_466",
+    "name": "Khanka",
+    "lat": 30.220623480050577,
+    "lng": 31.36122281492682,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_467",
+    "name": "Khanka",
+    "lat": 30.220571352614208,
+    "lng": 31.361123698277662,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_468",
+    "name": "Abu Zaabal",
+    "lat": 30.249909255964457,
+    "lng": 31.355541228846455,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_469",
+    "name": "Abu Zaabal",
+    "lat": 30.249912148995232,
+    "lng": 31.35549688475851,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_470",
+    "name": "Shoubak",
+    "lat": 30.30535994131141,
+    "lng": 31.33122472185408,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_471",
+    "name": "Shoubak",
+    "lat": 30.305333637194135,
+    "lng": 31.33112170411365,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_472",
+    "name": "Shebin El-Qanater",
+    "lat": 30.315957900295302,
+    "lng": 31.321803071726208,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_473",
+    "name": "Shebin El-Qanater",
+    "lat": 30.315832809651003,
+    "lng": 31.321750708200582,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_474",
+    "name": "Ain Sokhna",
+    "lat": 29.662141200575697,
+    "lng": 32.257098730855446,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_475",
+    "name": "Ain Sokhna",
+    "lat": 29.66211003975719,
+    "lng": 32.25707365091546,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_476",
+    "name": "New Administrative Capital",
+    "lat": 29.88220599438645,
+    "lng": 31.71658172537461,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_477",
+    "name": "New Administrative Capital",
+    "lat": 29.882169686978386,
+    "lng": 31.716598511443834,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_478",
+    "name": "Mohamed Naguib",
+    "lat": 29.898851969265323,
+    "lng": 31.454320793830046,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_479",
+    "name": "Mohamed Naguib",
+    "lat": 29.898814405568498,
+    "lng": 31.454334540418028,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_480",
+    "name": "Helwan",
+    "lat": 29.811608062857214,
+    "lng": 31.329089353793126,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_481",
+    "name": "Helwan",
+    "lat": 29.811571661411126,
+    "lng": 31.329072772637474,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_482",
+    "name": "South Giza",
+    "lat": 29.822153512900385,
+    "lng": 31.271090640390717,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_483",
+    "name": "South Giza",
+    "lat": 29.822113600752616,
+    "lng": 31.271087990775587,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_484",
+    "name": "Hadayek October",
+    "lat": 29.872170841431277,
+    "lng": 31.116984830486032,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_485",
+    "name": "Hadayek October",
+    "lat": 29.872140614510286,
+    "lng": 31.11695863252337,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_34",
+    "name": "Sadat",
+    "lat": 30.043855499547362,
+    "lng": 31.23570807025086,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_35",
+    "name": "Saad Zaghloul",
+    "lat": 30.03566796087834,
+    "lng": 31.237807820723994,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_36",
+    "name": "Dokki",
+    "lat": 30.038294315974802,
+    "lng": 31.21227981577867,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_37",
+    "name": "Al-Sayeda Zeinab",
+    "lat": 30.029214751251942,
+    "lng": 31.235465876801097,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_38",
+    "name": "Cairo University",
+    "lat": 30.02620052003016,
+    "lng": 31.201156449868886,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_39",
+    "name": "Faisal",
+    "lat": 30.01754686144373,
+    "lng": 31.203974696287727,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_40",
+    "name": "Dokki",
+    "lat": 30.038245046377693,
+    "lng": 31.21228949126662,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_41",
+    "name": "Bohooth",
+    "lat": 30.035755113799688,
+    "lng": 31.20029831129876,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_42",
+    "name": "Cairo University",
+    "lat": 30.02618196882497,
+    "lng": 31.201120553428915,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_43",
+    "name": "Faisal",
+    "lat": 30.01753783979067,
+    "lng": 31.203927405496525,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_486",
+    "name": "6th of October",
+    "lat": 29.99656781795082,
+    "lng": 30.958439338738557,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_45",
+    "name": "Bohooth",
+    "lat": 30.035782161769205,
+    "lng": 31.200283726497435,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_46",
+    "name": "El-Demerdash",
+    "lat": 30.077273667627733,
+    "lng": 31.27781512949885,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_47",
+    "name": "Ghamra",
+    "lat": 30.06897581676183,
+    "lng": 31.264656055653045,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_48",
+    "name": "Kobri El-Qobba",
+    "lat": 30.087208660467457,
+    "lng": 31.29408847493361,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_49",
+    "name": "Manshiet El-Sadr",
+    "lat": 30.081985210605765,
+    "lng": 31.287534483841434,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_50",
+    "name": "Hadayek Helwan",
+    "lat": 29.897186494682767,
+    "lng": 31.30403428306754,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_51",
+    "name": "Wadi Hof",
+    "lat": 29.879082352385847,
+    "lng": 31.31358312779722,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_52",
+    "name": "El-Zahraa",
+    "lat": 29.995538205219997,
+    "lng": 31.231235189093308,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_53",
+    "name": "El-Maasara",
+    "lat": 29.906367940322625,
+    "lng": 31.299532114352765,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_54",
+    "name": "El-Zahraa",
+    "lat": 29.99556481735506,
+    "lng": 31.231273864101258,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_55",
+    "name": "Mar Girgis",
+    "lat": 30.00617047670444,
+    "lng": 31.229554490172248,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_56",
+    "name": "Saad Zaghloul",
+    "lat": 30.035653770272464,
+    "lng": 31.237866954681117,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_57",
+    "name": "Mar Girgis",
+    "lat": 30.006167363684547,
+    "lng": 31.229602376287446,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_58",
+    "name": "Sadat",
+    "lat": 30.04396612094446,
+    "lng": 31.23570572474128,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_59",
+    "name": "Sadat",
+    "lat": 30.04392078404333,
+    "lng": 31.235614396969975,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_60",
+    "name": "Sadat",
+    "lat": 30.043897906153397,
+    "lng": 31.23581945792283,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_61",
+    "name": "Opera",
+    "lat": 30.041947747224217,
+    "lng": 31.224979413995325,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_62",
+    "name": "Opera",
+    "lat": 30.04188769148874,
+    "lng": 31.225022602063927,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_63",
+    "name": "Mohamed Naguib",
+    "lat": 30.045319218536893,
+    "lng": 31.244212947905154,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_64",
+    "name": "Al-Sayeda Zeinab",
+    "lat": 30.029293474558415,
+    "lng": 31.2353285646519,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_65",
+    "name": "Mohamed Naguib",
+    "lat": 30.045310113520202,
+    "lng": 31.244264818864067,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_66",
+    "name": "Hadayek Helwan",
+    "lat": 29.897202641740474,
+    "lng": 31.30409621729642,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_67",
+    "name": "Sakanat El-Maadi",
+    "lat": 29.953300866486103,
+    "lng": 31.2629560383864,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_68",
+    "name": "El-Maasara",
+    "lat": 29.90639447695665,
+    "lng": 31.299664026134348,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_69",
+    "name": "Maadi",
+    "lat": 29.960293332427153,
+    "lng": 31.25772103367139,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_70",
+    "name": "Tora El-Asmant",
+    "lat": 29.92598322785584,
+    "lng": 31.287631223829738,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_71",
+    "name": "Hadayek El-Maadi",
+    "lat": 29.969801164853617,
+    "lng": 31.250856948875825,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_72",
+    "name": "Kozzika",
+    "lat": 29.93647579174632,
+    "lng": 31.28153532608968,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_73",
+    "name": "Dar El-Salam",
+    "lat": 29.98204125305389,
+    "lng": 31.24213409346027,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_74",
+    "name": "Sakanat El-Maadi",
+    "lat": 29.953320477319213,
+    "lng": 31.262991526779093,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_75",
+    "name": "Tora El-Balad",
+    "lat": 29.94676441522105,
+    "lng": 31.2729214419732,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_76",
+    "name": "Hadayek El-Maadi",
+    "lat": 29.969816090254707,
+    "lng": 31.25089932814473,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_77",
+    "name": "Maadi",
+    "lat": 29.96031038820087,
+    "lng": 31.25776048390066,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_78",
+    "name": "Helwan",
+    "lat": 29.84914634714805,
+    "lng": 31.33410853276225,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_79",
+    "name": "Dar El-Salam",
+    "lat": 29.982097098272806,
+    "lng": 31.24221305094979,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_80",
+    "name": "Helwan University",
+    "lat": 29.869444400328515,
+    "lng": 31.320042201269043,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_81",
+    "name": "Ain Helwan",
+    "lat": 29.862597003172006,
+    "lng": 31.32502303424733,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_82",
+    "name": "Masarra",
+    "lat": 30.070887018617462,
+    "lng": 31.245031775686467,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_83",
+    "name": "Mezallat",
+    "lat": 30.103921867160246,
+    "lng": 31.246039575916353,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_84",
+    "name": "El-Mounib",
+    "lat": 29.98163219694863,
+    "lng": 31.211646575723524,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_85",
+    "name": "Masarra",
+    "lat": 30.07088737845394,
+    "lng": 31.245072132276675,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_86",
+    "name": "Omm El-Misryeen",
+    "lat": 30.005983191359014,
+    "lng": 31.207886471702118,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_87",
+    "name": "Sakiat Mekki",
+    "lat": 29.995576549711306,
+    "lng": 31.20863550498712,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_88",
+    "name": "El-Mounib",
+    "lat": 29.98161046320033,
+    "lng": 31.21154471207719,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_89",
+    "name": "Omm El-Misryeen",
+    "lat": 30.00599033216389,
+    "lng": 31.207959499714875,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_90",
+    "name": "Helwan",
+    "lat": 29.849207611389144,
+    "lng": 31.334426654161287,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_91",
+    "name": "Sakiat Mekki",
+    "lat": 29.9955686453925,
+    "lng": 31.208583584161214,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_92",
+    "name": "Ain Helwan",
+    "lat": 29.862607311989297,
+    "lng": 31.32507417667179,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_93",
+    "name": "Tora El-Asmant",
+    "lat": 29.92598265808241,
+    "lng": 31.28760049465532,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_94",
+    "name": "Helwan University",
+    "lat": 29.86946050099696,
+    "lng": 31.32009458929019,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_95",
+    "name": "Kozzika",
+    "lat": 29.93646934724611,
+    "lng": 31.281496782342437,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_96",
+    "name": "Wadi Hof",
+    "lat": 29.879091902604873,
+    "lng": 31.313625182887336,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_97",
+    "name": "Tora El-Balad",
+    "lat": 29.946704731439194,
+    "lng": 31.272857495359396,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_487",
+    "name": "6th of October",
+    "lat": 29.996529831844473,
+    "lng": 30.958410234020214,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_99",
+    "name": "Al-Shohadaa",
+    "lat": 30.0616596439463,
+    "lng": 31.24629509271729,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_100",
+    "name": "El-Malek El-Saleh",
+    "lat": 30.017678693700898,
+    "lng": 31.231229774876876,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_488",
+    "name": "Sphinx",
+    "lat": 30.136031427084134,
+    "lng": 30.76250674794779,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_489",
+    "name": "Sphinx",
+    "lat": 30.135998201228702,
+    "lng": 30.762484443427503,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_490",
+    "name": "Sadat City",
+    "lat": 30.32100994458784,
+    "lng": 30.49950792212129,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_491",
+    "name": "Sadat City",
+    "lat": 30.320974838376152,
+    "lng": 30.499488750425975,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_492",
+    "name": "Wadi Al Natroun",
+    "lat": 30.38423145352687,
+    "lng": 30.383739981944693,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_106",
+    "name": "Sawah",
+    "lat": 30.10784875184913,
+    "lng": 31.283419919804764,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_107",
+    "name": "Sawah",
+    "lat": 30.107624030406008,
+    "lng": 31.28356325564416,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_493",
+    "name": "Wadi Al Natroun",
+    "lat": 30.384194690452187,
+    "lng": 30.383723844210756,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_494",
+    "name": "Al Noubaria Al Gadida",
+    "lat": 30.661868135847623,
+    "lng": 30.06729245610216,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_495",
+    "name": "Al Noubaria Al Gadida",
+    "lat": 30.661838923998303,
+    "lng": 30.067265139235435,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_496",
+    "name": "Borg Al Arab",
+    "lat": 30.99677479175555,
+    "lng": 29.761800347850205,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_497",
+    "name": "Borg Al Arab",
+    "lat": 30.996751137454385,
+    "lng": 29.761768091470426,
+    "type": "rail_stop",
+    "project": "High Speed Rail"
+  },
+  {
+    "id": "rail_stop_114",
+    "name": "Ain Shams",
+    "lat": 30.131007603507282,
+    "lng": 31.31909900322969,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_115",
+    "name": "New El-Marg",
+    "lat": 30.1635690948086,
+    "lng": 31.33822441901029,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_116",
+    "name": "El-Marg",
+    "lat": 30.152107267663844,
+    "lng": 31.335813220966962,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_117",
+    "name": "Ezbet El-Nakhl",
+    "lat": 30.139272517905788,
+    "lng": 31.324512166668836,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_118",
+    "name": "Orabi",
+    "lat": 30.05702051460849,
+    "lng": 31.24232543082388,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_119",
+    "name": "Orabi",
+    "lat": 30.05699517878941,
+    "lng": 31.242349201018627,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_120",
+    "name": "Bab El-Shaaria",
+    "lat": 30.053862238831517,
+    "lng": 31.25606260984349,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_121",
+    "name": "Bab El-Shaaria",
+    "lat": 30.053879983862025,
+    "lng": 31.25603817306561,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_122",
+    "name": "El-Giza",
+    "lat": 30.010675591012706,
+    "lng": 31.207107017721206,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_123",
+    "name": "El-Giza",
+    "lat": 30.01081797915849,
+    "lng": 31.20698406253764,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_124",
+    "name": "Attaba",
+    "lat": 30.05242301309027,
+    "lng": 31.246840849026135,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_125",
+    "name": "El-Malek El-Saleh",
+    "lat": 30.017711508973118,
+    "lng": 31.23118128741493,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_126",
+    "name": "Attaba",
+    "lat": 30.053378573379053,
+    "lng": 31.247650760252416,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_127",
+    "name": "Attaba",
+    "lat": 30.052420144224065,
+    "lng": 31.246882081041722,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_128",
+    "name": "Al-Shohadaa",
+    "lat": 30.0616563768762,
+    "lng": 31.24627398632617,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_129",
+    "name": "Attaba",
+    "lat": 30.053403159057645,
+    "lng": 31.247663663601074,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_130",
+    "name": "Abdou Pasha",
+    "lat": 30.0647700645299,
+    "lng": 31.274784725194078,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_131",
+    "name": "Abbassiya",
+    "lat": 30.0696450004233,
+    "lng": 31.280995006113262,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_132",
+    "name": "Fair Zone",
+    "lat": 30.073115653581453,
+    "lng": 31.300546235015062,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_133",
+    "name": "El-Geish",
+    "lat": 30.061777091963876,
+    "lng": 31.26690946661129,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_134",
+    "name": "Abbassiya",
+    "lat": 30.069631058866655,
+    "lng": 31.28102213477659,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_135",
+    "name": "Stadium",
+    "lat": 30.072843125608355,
+    "lng": 31.317250494577106,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_136",
+    "name": "El-Geish",
+    "lat": 30.061755719201834,
+    "lng": 31.266928356366165,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_137",
+    "name": "Abdou Pasha",
+    "lat": 30.064746044965453,
+    "lng": 31.27479844052523,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_138",
+    "name": "Al-Ahram",
+    "lat": 30.091264037717703,
+    "lng": 31.32659893611856,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_139",
+    "name": "Koleyet El-Banat",
+    "lat": 30.084147566878688,
+    "lng": 31.329105990087346,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_140",
+    "name": "Al-Ahram",
+    "lat": 30.091251206521754,
+    "lng": 31.326571419369312,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_141",
+    "name": "Koleyet El-Banat",
+    "lat": 30.0841601859383,
+    "lng": 31.329077319616786,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_142",
+    "name": "Ain Shams",
+    "lat": 30.131042361299265,
+    "lng": 31.319029270031805,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_143",
+    "name": "New El-Marg",
+    "lat": 30.163506720089288,
+    "lng": 31.33837578763586,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_144",
+    "name": "El-Marg",
+    "lat": 30.15211739414948,
+    "lng": 31.335738643956066,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_145",
+    "name": "Ezbet El-Nakhl",
+    "lat": 30.139302741181098,
+    "lng": 31.324487382696095,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_146",
+    "name": "Saray El-Qobba",
+    "lat": 30.097717146303445,
+    "lng": 31.30446397047951,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_147",
+    "name": "Hammamat El-Qobba",
+    "lat": 30.091155002463566,
+    "lng": 31.299031391881027,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_148",
+    "name": "Ghamra",
+    "lat": 30.068939788370308,
+    "lng": 31.264668825446197,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_149",
+    "name": "Hadayeq El-Zaitoun",
+    "lat": 30.105936564753364,
+    "lng": 31.310435733629507,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_150",
+    "name": "El-Demerdash",
+    "lat": 30.077247393976805,
+    "lng": 31.277828335713654,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_151",
+    "name": "Helmeyet El-Zaitoun",
+    "lat": 30.113255424091808,
+    "lng": 31.31394258763929,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_152",
+    "name": "Manshiet El-Sadr",
+    "lat": 30.081958281129936,
+    "lng": 31.287563143363965,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_153",
+    "name": "El-Matareyya",
+    "lat": 30.120896985605423,
+    "lng": 31.313700724530037,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_154",
+    "name": "Hammamat El-Qobba",
+    "lat": 30.09117528458721,
+    "lng": 31.29900645376688,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_155",
+    "name": "Kobri El-Qobba",
+    "lat": 30.08717764519584,
+    "lng": 31.294119034972418,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_156",
+    "name": "Hadayeq El-Zaitoun",
+    "lat": 30.10590799569145,
+    "lng": 31.310477528493163,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_157",
+    "name": "Saray El-Qobba",
+    "lat": 30.09769401989941,
+    "lng": 31.304494478818576,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_158",
+    "name": "El-Matareyya",
+    "lat": 30.120879770746093,
+    "lng": 31.313850154905488,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_159",
+    "name": "Helmeyet El-Zaitoun",
+    "lat": 30.113251842530204,
+    "lng": 31.31399486255104,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_160",
+    "name": "Stadium",
+    "lat": 30.07286581325738,
+    "lng": 31.31723255102425,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_161",
+    "name": "Fair Zone",
+    "lat": 30.073139739679288,
+    "lng": 31.30053020267432,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_168",
+    "name": "Qawmeya Arabiya",
+    "lat": 30.092428812071383,
+    "lng": 31.21119223012152,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_169",
+    "name": "Al Bohi",
+    "lat": 30.082378958575344,
+    "lng": 31.210617679493946,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_170",
+    "name": "Road Al Farag Axis",
+    "lat": 30.10177734480147,
+    "lng": 31.193301352794887,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_171",
+    "name": "Al Daaery",
+    "lat": 30.09619719722692,
+    "lng": 31.199993259678052,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_172",
+    "name": "Sudan",
+    "lat": 30.071251620347606,
+    "lng": 31.201391149191732,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_173",
+    "name": "Kit Kat",
+    "lat": 30.06658364642757,
+    "lng": 31.213680006529806,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_175",
+    "name": "Al Tawfiqeyya",
+    "lat": 30.062145061006174,
+    "lng": 31.207245958272996,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_498",
+    "name": "Adly Mansour",
+    "lat": 30.146380409200077,
+    "lng": 31.42145107588329,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_499",
+    "name": "El Obour",
+    "lat": 30.16282376399886,
+    "lng": 31.48124557272723,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_500",
+    "name": "El Mostakbal",
+    "lat": 30.173075853396945,
+    "lng": 31.554030844818218,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_501",
+    "name": "El Shorouk",
+    "lat": 30.179502734635793,
+    "lng": 31.60585415006501,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_502",
+    "name": "New Heliopolis",
+    "lat": 30.18396591237288,
+    "lng": 31.652648155142305,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_503",
+    "name": "LRT Maintenance Workshop",
+    "lat": 30.177906330104527,
+    "lng": 31.70106294796186,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_504",
+    "name": "Badr",
+    "lat": 30.175125899761987,
+    "lng": 31.715897291397383,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_505",
+    "name": "El Robaikey",
+    "lat": 30.16651224843317,
+    "lng": 31.752378433698905,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_506",
+    "name": "Hadayek Al Assema",
+    "lat": 30.13642043667823,
+    "lng": 31.806711526398814,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_507",
+    "name": "Capital Airport",
+    "lat": 30.075959512710963,
+    "lng": 31.782479694895535,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_508",
+    "name": "Arts and Culture City",
+    "lat": 30.013735986547157,
+    "lng": 31.724910475203213,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_509",
+    "name": "Nativity Cathedral",
+    "lat": 29.979382702951675,
+    "lng": 31.715620236062133,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_194",
+    "name": "Wadi Al Nile",
+    "lat": 30.05646766685695,
+    "lng": 31.20125281978872,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_195",
+    "name": "Sudan",
+    "lat": 30.07124763338172,
+    "lng": 31.2013589119235,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_196",
+    "name": "Imbaba",
+    "lat": 30.0771857470174,
+    "lng": 31.20873097987285,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_197",
+    "name": "Al Tawfiqeyya",
+    "lat": 30.06215402469528,
+    "lng": 31.20722523431483,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_198",
+    "name": "Qawmeya Arabiya",
+    "lat": 30.092386416764498,
+    "lng": 31.211042523317523,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_199",
+    "name": "Al Bohi",
+    "lat": 30.082386212807013,
+    "lng": 31.21055722696839,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_200",
+    "name": "Road Al Farag Axis",
+    "lat": 30.10176738509083,
+    "lng": 31.19328349739306,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_201",
+    "name": "Al Daaery",
+    "lat": 30.09618425109134,
+    "lng": 31.19997367727972,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_202",
+    "name": "Boulaq Dakrour",
+    "lat": 30.03525765057466,
+    "lng": 31.19608848816537,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_203",
+    "name": "Arab Leauge",
+    "lat": 30.04586530386787,
+    "lng": 31.19524290736702,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_510",
+    "name": "Strategic Command",
+    "lat": 29.958918830538536,
+    "lng": 31.68715712570921,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_511",
+    "name": "International Sports City",
+    "lat": 29.897539114781882,
+    "lng": 31.693733011565328,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_512",
+    "name": "Central Capital",
+    "lat": 29.882289655068988,
+    "lng": 31.715590869288764,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_513",
+    "name": "Adly Mansour",
+    "lat": 30.146418999583418,
+    "lng": 31.421440550565542,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_514",
+    "name": "El Obour",
+    "lat": 30.16286242657574,
+    "lng": 31.481235315771112,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_515",
+    "name": "El Mostakbal",
+    "lat": 30.17311555066858,
+    "lng": 31.55402593293863,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_516",
+    "name": "El Shorouk",
+    "lat": 30.17954242703313,
+    "lng": 31.60584919894458,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_211",
+    "name": "Adly Mansour",
+    "lat": 30.14622897491132,
+    "lng": 31.41983455361325,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_517",
+    "name": "New Heliopolis",
+    "lat": 30.18400589393509,
+    "lng": 31.652649369507355,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_213",
+    "name": "Omar Ibn Al Khattab",
+    "lat": 30.138878862112364,
+    "lng": 31.39403397318217,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_214",
+    "name": "Al Herafyeen",
+    "lat": 30.141763959306623,
+    "lng": 31.404452353588677,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_215",
+    "name": "Nozha",
+    "lat": 30.12848447748538,
+    "lng": 31.361939240361,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_216",
+    "name": "Qebaa",
+    "lat": 30.13423977858565,
+    "lng": 31.38222056714302,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_217",
+    "name": "Shams Club",
+    "lat": 30.124615813559828,
+    "lng": 31.353172999014024,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_218",
+    "name": "Hisham Barakat",
+    "lat": 30.13220611104249,
+    "lng": 31.37681460378171,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_219",
+    "name": "Heliopolis Square",
+    "lat": 30.1081657261292,
+    "lng": 31.33825082745695,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_220",
+    "name": "Alf Maskan",
+    "lat": 30.11897652975382,
+    "lng": 31.340183731785373,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_221",
+    "name": "Maspero",
+    "lat": 30.05756420492923,
+    "lng": 31.22885304546571,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_222",
+    "name": "Haroun",
+    "lat": 30.101347596370946,
+    "lng": 31.333217479161092,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_223",
+    "name": "Kit Kat",
+    "lat": 30.06656172236427,
+    "lng": 31.21368346052278,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_224",
+    "name": "Zamalek",
+    "lat": 30.062424999871876,
+    "lng": 31.22344063913149,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_225",
+    "name": "Rod El Farag",
+    "lat": 30.08059005776041,
+    "lng": 31.24545857899622,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_226",
+    "name": "Shubra El-Kheima",
+    "lat": 30.12255097484414,
+    "lng": 31.24477240709656,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_227",
+    "name": "Khalafawy",
+    "lat": 30.097880406617175,
+    "lng": 31.245411261939598,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_228",
+    "name": "St. Teresa",
+    "lat": 30.08795459530437,
+    "lng": 31.245514247740296,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_229",
+    "name": "Kolleyyet El-Zeraa",
+    "lat": 30.113691863988482,
+    "lng": 31.248669886019307,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_230",
+    "name": "Mezallat",
+    "lat": 30.10391022107818,
+    "lng": 31.24605645330487,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_231",
+    "name": "Rod El Farag",
+    "lat": 30.080588909361392,
+    "lng": 31.245425463800174,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_232",
+    "name": "Shubra El-Kheima",
+    "lat": 30.122569004495194,
+    "lng": 31.244804662946095,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_518",
+    "name": "LRT Maintenance Workshop",
+    "lat": 30.177946023344923,
+    "lng": 31.701067892318925,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_234",
+    "name": "St. Teresa",
+    "lat": 30.087948414405773,
+    "lng": 31.24547940507942,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_519",
+    "name": "Badr",
+    "lat": 30.175164835816336,
+    "lng": 31.715906455657954,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_520",
+    "name": "El Robaikey",
+    "lat": 30.166551287970396,
+    "lng": 31.75238714659354,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_521",
+    "name": "Hadayek Al Assema",
+    "lat": 30.13641692385064,
+    "lng": 31.80675137185078,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_522",
+    "name": "Capital Airport",
+    "lat": 30.07592361768653,
+    "lng": 31.782497345594898,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_239",
+    "name": "Khalafawy",
+    "lat": 30.097885060102957,
+    "lng": 31.24537727883162,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_523",
+    "name": "Arts and Culture City",
+    "lat": 30.01373570647401,
+    "lng": 31.724950474222688,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_678",
+    "name": "El-Sayeda Aisha",
+    "lat": 30.024026551738284,
+    "lng": 31.258478128184205,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_679",
+    "name": "El-Sayeda Aisha",
+    "lat": 30.02398874952856,
+    "lng": 31.258491204611072,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_686",
+    "name": "Magra El-Ayoun",
+    "lat": 30.016857797671417,
+    "lng": 31.25090440303337,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_687",
+    "name": "Magra El-Ayoun",
+    "lat": 30.016834232914736,
+    "lng": 31.250936724887314,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_255",
+    "name": "Kolleyyet El-Zeraa",
+    "lat": 30.113702544396467,
+    "lng": 31.248636608452816,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_257",
+    "name": "Boulaq Dakrour",
+    "lat": 30.03525466403458,
+    "lng": 31.195995230353848,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_258",
+    "name": "Arab Leauge",
+    "lat": 30.045869293999313,
+    "lng": 31.1951323795904,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_259",
+    "name": "Nasser",
+    "lat": 30.053417615071265,
+    "lng": 31.23867750775371,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_260",
+    "name": "Nasser",
+    "lat": 30.053430746989207,
+    "lng": 31.238648199633175,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_696",
+    "name": "Sixth Dictrict",
+    "lat": 30.051385470720216,
+    "lng": 31.322329738711293,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_697",
+    "name": "Sixth Dictrict",
+    "lat": 30.051347348522935,
+    "lng": 31.32234185060935,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_525",
+    "name": "Strategic Command",
+    "lat": 29.95891443560429,
+    "lng": 31.68719688353301,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_526",
+    "name": "International Sports City",
+    "lat": 29.897531895333127,
+    "lng": 31.693772354665864,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_527",
+    "name": "Central Capital",
+    "lat": 29.88231107809739,
+    "lng": 31.71562464877742,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_528",
+    "name": "Industrial Park",
+    "lat": 30.203985961964054,
+    "lng": 31.715517645773957,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_275",
+    "name": "Zamalek",
+    "lat": 30.06249438417735,
+    "lng": 31.223526289102242,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_276",
+    "name": "Imbaba",
+    "lat": 30.0771757835709,
+    "lng": 31.20875055250001,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_277",
+    "name": "Qebaa",
+    "lat": 30.134319534384264,
+    "lng": 31.382173891193965,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_278",
+    "name": "Maspero",
+    "lat": 30.05759298354195,
+    "lng": 31.228902552699065,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_279",
+    "name": "Hisham Barakat",
+    "lat": 30.13222589951006,
+    "lng": 31.376796182485513,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_280",
+    "name": "Nozha",
+    "lat": 30.128513224610344,
+    "lng": 31.361919667733805,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_281",
+    "name": "Alf Maskan",
+    "lat": 30.119023173519725,
+    "lng": 31.340081751338918,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_282",
+    "name": "Shams Club",
+    "lat": 30.12471285259698,
+    "lng": 31.353095509706986,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_283",
+    "name": "Haroun",
+    "lat": 30.1013623981203,
+    "lng": 31.33302277430964,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_284",
+    "name": "Heliopolis Square",
+    "lat": 30.1082350408622,
+    "lng": 31.338171940091055,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_285",
+    "name": "Al Herafyeen",
+    "lat": 30.141875002583483,
+    "lng": 31.404422399144696,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_286",
+    "name": "Adly Mansour",
+    "lat": 30.1462623902315,
+    "lng": 31.419818608739526,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_287",
+    "name": "Wadi Al Nile",
+    "lat": 30.056503544872097,
+    "lng": 31.201146897336123,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_288",
+    "name": "Omar Ibn Al Khattab",
+    "lat": 30.138987999697424,
+    "lng": 31.39395949292284,
+    "type": "rail_stop",
+    "project": "Metro"
+  },
+  {
+    "id": "rail_stop_530",
+    "name": "West of Ramadan",
+    "lat": 30.272254475921414,
+    "lng": 31.653428641475042,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_531",
+    "name": "Tenth of Ramadan",
+    "lat": 30.307301279444232,
+    "lng": 31.704932850355178,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_532",
+    "name": "City Center",
+    "lat": 30.319666315287627,
+    "lng": 31.73791127588992,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_533",
+    "name": "Industrial Park",
+    "lat": 30.203955530782647,
+    "lng": 31.71549168535798,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_535",
+    "name": "West of Ramadan",
+    "lat": 30.27222877923599,
+    "lng": 31.653397987268832,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_536",
+    "name": "Tenth of Ramadan",
+    "lat": 30.30733631902922,
+    "lng": 31.70491355715731,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_537",
+    "name": "City Center",
+    "lat": 30.31970513186655,
+    "lng": 31.737901618084752,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_529",
+    "name": "New Obour",
+    "lat": 30.23072022586932,
+    "lng": 31.6914820701088,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_534",
+    "name": "New Obour",
+    "lat": 30.23069352896702,
+    "lng": 31.691452282940297,
+    "type": "rail_stop",
+    "project": "ET(LRT)"
+  },
+  {
+    "id": "rail_stop_538",
+    "name": "Cairo Stadium",
+    "lat": 30.071938112150647,
+    "lng": 31.317351802321035,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_539",
+    "name": "Hesham Barakat",
+    "lat": 30.06344436666399,
+    "lng": 31.32179612537503,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_540",
+    "name": "Al-Azhar Uni.",
+    "lat": 30.053667644363266,
+    "lng": 31.324745678638877,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_541",
+    "name": "Seventh District",
+    "lat": 30.04375124408291,
+    "lng": 31.33062154719865,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_542",
+    "name": "El-Musheer Ahmed Ismail",
+    "lat": 30.045457594521704,
+    "lng": 31.3463696828617,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_543",
+    "name": "Jehan El-Sadat",
+    "lat": 30.038875317461095,
+    "lng": 31.355440200995005,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_544",
+    "name": "El-Musheer Tantawi",
+    "lat": 30.019078188910594,
+    "lng": 31.383544593536993,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_545",
+    "name": "One Ninety",
+    "lat": 30.01619035400601,
+    "lng": 31.408864260592843,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_546",
+    "name": "Air Force Hospital",
+    "lat": 30.016214346269944,
+    "lng": 31.43377312805322,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_547",
+    "name": "El-Nargues",
+    "lat": 30.025434539432094,
+    "lng": 31.46030852594747,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_548",
+    "name": "Investors",
+    "lat": 30.025336901444962,
+    "lng": 31.49079909264096,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_549",
+    "name": "Al-Lotus",
+    "lat": 30.013177924132755,
+    "lng": 31.51975439354978,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_550",
+    "name": "Golden Square",
+    "lat": 30.02701401075111,
+    "lng": 31.533035408141888,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_551",
+    "name": "Beit Al-Watan",
+    "lat": 30.026882328613915,
+    "lng": 31.560649332392625,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_552",
+    "name": "Al-Fattah Al-Alim Mosque",
+    "lat": 30.024652349290275,
+    "lng": 31.598858281723444,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_553",
+    "name": "R1",
+    "lat": 30.01689543443946,
+    "lng": 31.63106947411149,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_554",
+    "name": "R2",
+    "lat": 30.01822127342857,
+    "lng": 31.663309406344595,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_555",
+    "name": "Central Business District",
+    "lat": 30.017279088490618,
+    "lng": 31.689034885259424,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_556",
+    "name": "Arts & Culture City",
+    "lat": 30.008000555311217,
+    "lng": 31.725259404501195,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_557",
+    "name": "Governmental District",
+    "lat": 30.007896825542815,
+    "lng": 31.744461707317942,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_558",
+    "name": "Misr Mosque",
+    "lat": 29.995289914496627,
+    "lng": 31.749981749985828,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_559",
+    "name": "Justice City",
+    "lat": 30.005896154026452,
+    "lng": 31.769922122023715,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_560",
+    "name": "Cairo Stadium",
+    "lat": 30.0719618803188,
+    "lng": 31.31738397488983,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_561",
+    "name": "Hesham Barakat",
+    "lat": 30.06346479682798,
+    "lng": 31.321830514448866,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_562",
+    "name": "Al-Azhar Uni.",
+    "lat": 30.053674398678414,
+    "lng": 31.324785104255255,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_563",
+    "name": "Seventh District",
+    "lat": 30.043791020534446,
+    "lng": 31.33061732417803,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_564",
+    "name": "El-Musheer Ahmed Ismail",
+    "lat": 30.045497374262727,
+    "lng": 31.34636549094044,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_565",
+    "name": "Jehan El-Sadat",
+    "lat": 30.03887146235268,
+    "lng": 31.355480014788334,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_566",
+    "name": "El-Musheer Tantawi",
+    "lat": 30.019116964050912,
+    "lng": 31.383554416392652,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_567",
+    "name": "One Ninety",
+    "lat": 30.016230345894076,
+    "lng": 31.408863455056395,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_568",
+    "name": "Air Force Hospital",
+    "lat": 30.016254342822084,
+    "lng": 31.433773653236056,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_569",
+    "name": "El-Nargues",
+    "lat": 30.025474539399962,
+    "lng": 31.460308576652164,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_570",
+    "name": "Investors",
+    "lat": 30.02537689440399,
+    "lng": 31.490799843126318,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_571",
+    "name": "Al-Lotus",
+    "lat": 30.013207980451696,
+    "lng": 31.519780787065873,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_572",
+    "name": "Golden Square",
+    "lat": 30.027054009835087,
+    "lng": 31.533035137437622,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_573",
+    "name": "Beit Al-Watan",
+    "lat": 30.026922321305076,
+    "lng": 31.56065009701927,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_574",
+    "name": "Al-Fattah Al-Alim Mosque",
+    "lat": 30.02467117829355,
+    "lng": 31.598822990525736,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_575",
+    "name": "R1",
+    "lat": 30.01693485775217,
+    "lng": 31.63107624185962,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_576",
+    "name": "R2",
+    "lat": 30.018261003886227,
+    "lng": 31.66330477053462,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_577",
+    "name": "Central Business District",
+    "lat": 30.017317022056922,
+    "lng": 31.68904757559226,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_578",
+    "name": "Arts & Culture City",
+    "lat": 30.008040555196946,
+    "lng": 31.725259500112525,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_579",
+    "name": "Governmental District",
+    "lat": 30.007936818046606,
+    "lng": 31.74446248168255,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_580",
+    "name": "Misr Mosque",
+    "lat": 29.99531862645472,
+    "lng": 31.750009600003107,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_581",
+    "name": "Justice City",
+    "lat": 30.00592897964713,
+    "lng": 31.76989926423233,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_582",
+    "name": "New October",
+    "lat": 29.907930072836443,
+    "lng": 30.84095577315715,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_583",
+    "name": "Al-Ahram Canadian Uni.",
+    "lat": 29.93688452022723,
+    "lng": 30.883644563366953,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_584",
+    "name": "Sadat",
+    "lat": 29.963332343900372,
+    "lng": 30.92616898813126,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_585",
+    "name": "October 6 Uni.",
+    "lat": 29.974911610448128,
+    "lng": 30.942132824274303,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_586",
+    "name": "Syndicate of Eng. Club",
+    "lat": 29.997762854963014,
+    "lng": 30.96508236397583,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_587",
+    "name": "Mall of Egypt",
+    "lat": 30.009109477501493,
+    "lng": 30.98590300430409,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_588",
+    "name": "El-Sheikh Zayed",
+    "lat": 30.027068400628167,
+    "lng": 31.020167498655372,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_589",
+    "name": "Alex. Desert Road",
+    "lat": 30.045957891053906,
+    "lng": 31.053176389663076,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_590",
+    "name": "Mansoureya",
+    "lat": 30.06264414110895,
+    "lng": 31.09883074938139,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_591",
+    "name": "Maryotia",
+    "lat": 30.06544392571142,
+    "lng": 31.12997019447754,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_592",
+    "name": "Ring Road",
+    "lat": 30.06241852524022,
+    "lng": 31.17216844458437,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_593",
+    "name": "Bashteel",
+    "lat": 30.059292701803365,
+    "lng": 31.18874019939197,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_594",
+    "name": "Wadi El-Nile",
+    "lat": 30.060380053801836,
+    "lng": 31.200772162986116,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_595",
+    "name": "New October",
+    "lat": 29.90796377367029,
+    "lng": 30.84093422660759,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_596",
+    "name": "Al-Ahram Canadian Uni.",
+    "lat": 29.936918027294567,
+    "lng": 30.883622716709578,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_597",
+    "name": "Sadat",
+    "lat": 29.96336578382679,
+    "lng": 30.926147038841496,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_598",
+    "name": "October 6 Uni.",
+    "lat": 29.974942623419913,
+    "lng": 30.94210684900323,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_599",
+    "name": "Syndicate of Eng. Club",
+    "lat": 29.99779643505287,
+    "lng": 30.965060629727162,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_600",
+    "name": "Mall of Egypt",
+    "lat": 30.009149119559847,
+    "lng": 30.985908343518428,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_601",
+    "name": "El-Sheikh Zayed",
+    "lat": 30.02710184819131,
+    "lng": 31.020145561004636,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_602",
+    "name": "Alex. Desert Road",
+    "lat": 30.04598919158025,
+    "lng": 31.05315143256009,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_603",
+    "name": "Mansoureya",
+    "lat": 30.06268406102201,
+    "lng": 31.098828219452244,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_604",
+    "name": "Maryotia",
+    "lat": 30.065483273957412,
+    "lng": 31.12996300312596,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_605",
+    "name": "Ring Road",
+    "lat": 30.06245808021515,
+    "lng": 31.172174394706897,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_606",
+    "name": "Bashteel",
+    "lat": 30.059331672163857,
+    "lng": 31.188749216653367,
+    "type": "rail_stop",
+    "project": "Monorail"
+  },
+  {
+    "id": "rail_stop_607",
+    "name": "Wadi El-Nile",
+    "lat": 30.06042002287811,
+    "lng": 31.20077059042709,
+    "type": "rail_stop",
+    "project": "Monorail"
+  }
+]
