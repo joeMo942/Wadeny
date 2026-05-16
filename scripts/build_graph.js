@@ -15,6 +15,17 @@ const path = require('path');
 const rawNodes = require('../src/data/graph_nodes.json');
 const rawEdges = require('../src/data/graph_edges.json');
 
+// Load metro station line info for accurate snapping
+let stationNameToLines = new Map();
+try {
+  const metroStations = require('../src/data/metro_stations.json');
+  metroStations.forEach(s => {
+    stationNameToLines.set(s.name.toLowerCase().trim(), s.lines);
+  });
+} catch (e) {
+  console.log("Warning: Could not load metro_stations.json for accurate snapping.");
+}
+
 // ── Haversine ────────────────────────────────────────────────────────
 function haversine(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -235,6 +246,16 @@ metroRailEdges.forEach(e => {
       return { node: n, dist: minD, pathIdx: bestIdx };
     })
     .filter(x => {
+      // If we have line info, strictly respect it
+      const nodeName = x.node.name.toLowerCase().trim();
+      if (stationNameToLines.has(nodeName)) {
+        const allowedLines = stationNameToLines.get(nodeName);
+        const currentLineNum = parseInt(e.name.match(/\d+/)?.[0]);
+        if (currentLineNum && !allowedLines.includes(currentLineNum)) {
+          return false; // Skip if this station doesn't belong to this line
+        }
+      }
+
       const globalMin = nodeClosestLineDist.get(x.node.id);
       // It belongs to this line if it is < 800m away, OR it's the station's closest line (up to 1.5km)
       return x.dist < 0.8 || (x.dist <= globalMin + 0.05 && x.dist < 1.5);
@@ -453,4 +474,3 @@ console.log('\nNode breakdown:', nodeTypes);
 const edgeTypes = {};
 dedupedAdj.forEach(e => { edgeTypes[e.type] = (edgeTypes[e.type] || 0) + 1; });
 console.log('Edge breakdown:', edgeTypes);
-
