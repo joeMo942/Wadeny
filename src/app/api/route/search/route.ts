@@ -54,6 +54,7 @@ export async function POST(request: Request) {
       const res = findRoute(startNode.id, endNode.id, {
         optimization: opt,
         maxWalkingDist: options?.maxWalkingDist || 1,
+        balancedWeight: options?.balancedWeight ?? 60,
         originCoords,
         destCoords
       });

@@ -17,6 +17,7 @@ export default function Home() {
   const [suggestionTarget, setSuggestionTarget] = useState<'from' | 'to'>('from');
   const [selectionMode, setSelectionMode] = useState<'from' | 'to' | null>(null);
   const [maxWalkingDist, setMaxWalkingDist] = useState(1);
+  const [balancedWeight, setBalancedWeight] = useState(60);
 
   const handleSearch = async () => {
     if (!from.trim() || !to.trim()) {
@@ -31,7 +32,7 @@ export default function Home() {
       const res = await fetch('/api/route/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to, options: { optimization, maxWalkingDist } })
+        body: JSON.stringify({ from, to, options: { optimization, maxWalkingDist, balancedWeight } })
       });
       const data = await res.json();
       if (data.error) {
@@ -206,6 +207,24 @@ export default function Home() {
                     <div className="option-stats placeholder">
                       <span>-- min</span>
                       <span>-- EGP</span>
+                    </div>
+                  )}
+                  {opt === 'balanced' && optimization === 'balanced' && (
+                    <div className="slider-container" onClick={(e) => e.stopPropagation()} style={{ marginTop: '10px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px', opacity: 0.8 }}>
+                        <span>Cheaper</span>
+                        <span>Faster</span>
+                      </div>
+                      <input 
+                        type="range" 
+                        min="0" 
+                        max="100" 
+                        value={balancedWeight} 
+                        onChange={(e) => setBalancedWeight(Number(e.target.value))}
+                        onMouseUp={handleSearch}
+                        onTouchEnd={handleSearch}
+                        style={{ width: '100%', cursor: 'pointer' }}
+                      />
                     </div>
                   )}
                 </div>

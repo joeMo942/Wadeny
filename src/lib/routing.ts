@@ -43,6 +43,7 @@ export interface GraphEdge {
 export interface RouteOptions {
   maxWalkingDist: number;
   optimization: 'fastest' | 'cheapest' | 'balanced';
+  balancedWeight?: number;
   originCoords?: { lat: number; lng: number };
   destCoords?: { lat: number; lng: number };
 }
@@ -254,6 +255,7 @@ function findRouteCore(
   startId: string,
   endId: string,
   optimization: RouteOptions['optimization'],
+  balancedWeight: number,
   adj: Map<string, { to: string; edge: GraphEdge }[]>,
   nodeLookup: Map<string, GraphNode>,
   maxWalkingDist: number
@@ -374,7 +376,11 @@ function findRouteCore(
         case 'cheapest': 
           w = incCostEGP + (isWalk ? e.distance_km * 0.05 : 0); 
           break;
-        case 'balanced': w = timeMins * 0.6 + incCostEGP * 0.4; break;
+        case 'balanced': 
+          const timeRatio = balancedWeight / 100;
+          const costRatio = 1 - timeRatio;
+          w = (timeMins * timeRatio) + (incCostEGP * costRatio); 
+          break;
       }
 
       const nextBusName = isBus ? e.name : '';
@@ -592,7 +598,7 @@ export function findRoute(startId: string, endId: string, options: RouteOptions)
     }
   }
 
-  const res = findRouteCore(startId, endId, options.optimization, sessionAdj, sessionNodes, options.maxWalkingDist || 10);
+  const res = findRouteCore(startId, endId, options.optimization, options.balancedWeight ?? 60, sessionAdj, sessionNodes, options.maxWalkingDist || 10);
   if (!res) return null;
   const { pathNodes, edgesTaken } = res;
 
