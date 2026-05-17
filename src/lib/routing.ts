@@ -74,7 +74,7 @@ const SPEED: Record<string, number> = {
   metro: 40,
   rail: 50,
   bus: 25, // Cairo bus/minibus average in traffic
-  walking: 5,
+  walking: 4,
 };
 
 const GRAPH_WALKING_ENABLED = true;
@@ -91,11 +91,14 @@ try {
   const edgesPath = path.join(process.cwd(), 'src', 'data', 'routing_edges.json');
   
   if (fs.existsSync(nodesPath)) {
-    nodes = JSON.parse(fs.readFileSync(nodesPath, 'utf8'));
+    const rawNodes = JSON.parse(fs.readFileSync(nodesPath, 'utf8'));
+    // Filter out rail stops from backend processing as requested, keeping it in raw data
+    nodes = rawNodes.filter((n: any) => n.type !== 'rail_stop');
   }
   if (fs.existsSync(edgesPath)) {
     const rawEdges: GraphEdge[] = JSON.parse(fs.readFileSync(edgesPath, 'utf8'));
-    edges = rawEdges.map((e: GraphEdge) => {
+    // Filter out rail edges from backend processing as requested, keeping it in raw data
+    edges = rawEdges.filter((e: any) => e.type !== 'rail').map((e: GraphEdge) => {
       let bbox = e.bbox;
       if (!bbox && e.path && e.path.length > 0) {
         const lats = e.path.map((p: [number, number]) => p[1]);
@@ -217,7 +220,7 @@ function isMetroExitWalk(edge: GraphEdge, nodeLookup: Map<string, GraphNode>): b
   if (edge.type !== 'walking') return false;
   const fromNode = nodeLookup.get(edge.from);
   const toNode   = nodeLookup.get(edge.to);
-  const stationTypes = new Set(['metro_stop', 'rail_stop']);
+  const stationTypes = new Set(['metro_stop']);
   return stationTypes.has(fromNode?.type ?? '') && stationTypes.has(toNode?.type ?? '');
 }
 
@@ -374,12 +377,16 @@ function findRouteCore(
       switch (optimization) {
         case 'fastest': w = timeMins; break;
         case 'cheapest': 
-          w = incCostEGP + (isWalk ? e.distance_km * 0.05 : 0); 
+          // Walk penalty prevents picking walking over public transport just to save cost,
+          // but allows it if no transportation is available at all.
+          const walkCostPenalty = isWalk ? (e.distance_km * 15.0) : 0;
+          w = incCostEGP + walkCostPenalty + (timeMins * 0.01); 
           break;
         case 'balanced': 
           const timeRatio = balancedWeight / 100;
           const costRatio = 1 - timeRatio;
-          w = (timeMins * timeRatio) + (incCostEGP * costRatio); 
+          const walkCostPenaltyBalanced = isWalk ? (e.distance_km * 15.0) : 0;
+          w = (timeMins * timeRatio) + ((incCostEGP + walkCostPenaltyBalanced) * costRatio) + (timeMins * 0.0001); 
           break;
       }
 
@@ -429,6 +436,10 @@ export function findNearestNode(lat: number, lng: number): GraphNode {
 
 export function getAllStationNames(): string[] {
   return nodes.map(n => n.name);
+}
+
+export function getAllNodes(): GraphNode[] {
+  return nodes;
 }
 
 export function findRoute(startId: string, endId: string, options: RouteOptions): RouteResult | null {
@@ -635,7 +646,7 @@ export function findRoute(startId: string, endId: string, options: RouteOptions)
     const metro = isMetroEdge(e);
     const isWalk = e.type === 'walking';
     const speed = metro ? SPEED.metro : (SPEED[e.type] || 20);
-    const time = isWalk ? getWalkingWeight(e.distance_km) : (metro ? 4 : (e.distance_km / speed) * 60);
+    const time = isWalk ? (e.distance_km / SPEED.walking) * 60 : (metro ? 4 : (e.distance_km / speed) * 60);
     let cost = 0;
     if (metro) {
       if (!currentTicket) currentTicket = { startSegIdx: segments.length, stopCount: 0, segIndices: [] };
@@ -646,8 +657,16 @@ export function findRoute(startId: string, endId: string, options: RouteOptions)
       cost = e.type === 'bus' ? getRoadFareEGP(e) : (e.cost_egp ?? 0);
       totalCost += cost;
     }
-    totalDist += e.distance_km; totalTime += time;
-    segments.push({ from: fromNode, to: toNode, type: metro ? 'metro' : e.type, name: e.name, distance_km: e.distance_km, cost_egp: cost, time_mins: time, path: e.path });
+    totalDist += e.distance_km;
+    totalTime += time;
+    let segPath = e.path ? [...e.path] : [];
+    if (segPath.length >= 2) {
+      segPath[0] = [fromNode.lng, fromNode.lat];
+      segPath[segPath.length - 1] = [toNode.lng, toNode.lat];
+    } else {
+      segPath = [[fromNode.lng, fromNode.lat], [toNode.lng, toNode.lat]];
+    }
+    segments.push({ from: fromNode, to: toNode, type: metro ? 'metro' : e.type, name: e.name, distance_km: e.distance_km, cost_egp: cost, time_mins: time, path: segPath });
   }
   if (currentTicket) metroTickets.push(currentTicket);
   for (const ticket of metroTickets) {
@@ -662,7 +681,6 @@ export function findRoute(startId: string, endId: string, options: RouteOptions)
     if (s.name !== lastMode) {
       lastMode = s.name;
       if (s.type === 'metro') summary.push(`🚇 Metro (${s.name})`);
-      else if (s.type === 'rail') summary.push(`🚂 Rail (${s.name})`);
       else if (s.type === 'bus') summary.push(`🚌 Bus: ${s.name}`);
       else summary.push(`🚶 Walk`);
     }

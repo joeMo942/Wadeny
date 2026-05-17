@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { findRoute, findNodeByQuery, getAllStationNames, RouteResult } from '@/lib/routing';
+import { findRoute, findNodeByQuery, getAllStationNames, RouteResult, haversine } from '@/lib/routing';
 import { getWalkingRoutePolyline } from '@/lib/external_apis';
 
 const WALKING_ENABLED = true;
@@ -80,7 +80,8 @@ export async function POST(request: Request) {
                   if (data) {
                     seg.path = data.path;
                     seg.distance_km = data.distance_km;
-                    seg.time_mins = data.time_mins;
+                    // Calibrate walking duration to exactly 1 km in 15 mins (4 km/h)
+                    seg.time_mins = (data.distance_km / 4) * 60;
                   }
                 })
               );
@@ -120,9 +121,24 @@ export async function POST(request: Request) {
       }, { status: 404 });
     }
 
+    const startLat = originCoords?.lat ?? startNode.lat;
+    const startLng = originCoords?.lng ?? startNode.lng;
+    const endLat = destCoords?.lat ?? endNode.lat;
+    const endLng = destCoords?.lng ?? endNode.lng;
+    const directDist = haversine(startLat, startLng, endLat, endLng);
+    
+    // Taxi formula: base fare 15 EGP, every km is 4 EGP
+    const taxiCost = 15 + directDist * 4;
+    // Assume average taxi speed of 35 km/h in traffic
+    const taxiTime = Math.max(5, Math.round((directDist / 35) * 60));
+
     return NextResponse.json({
       options: results,
-      uber: null,
+      taxi: {
+        distance_km: directDist,
+        time_mins: taxiTime,
+        cost_egp: taxiCost
+      }
     });
   } catch (error) {
     console.error('[/api/route/search] Error:', error);

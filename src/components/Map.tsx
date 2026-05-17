@@ -38,9 +38,8 @@ const DEFAULT_CENTER: [number, number] = [30.0444, 31.2357];
 
 const ROUTE_COLORS: Record<string, string> = {
   metro: '#6366f1',
-  rail: '#f59e0b',
   bus: '#10b981',
-  walking: '#94a3b8',
+  walking: '#22d3ee',
 };
 
 // Metro line colors (distinct, vibrant)
@@ -345,9 +344,8 @@ function MetroStationsLayer({ stations }: { stations: MetroStation[] }) {
   );
 }
 
-// ── Legend Control ────────────────────────────────────────────────────
-function MetroLegend({ visible }: { visible: boolean }) {
-  if (!visible) return null;
+// ── Unified Legend Control ─────────────────────────────────────────────
+function MapLegend({ showMetro }: { showMetro: boolean }) {
   return (
     <div
       style={{
@@ -355,46 +353,132 @@ function MetroLegend({ visible }: { visible: boolean }) {
         bottom: '24px',
         right: '16px',
         zIndex: 1000,
-        background: 'rgba(15,15,25,0.88)',
-        backdropFilter: 'blur(12px)',
-        border: '1px solid rgba(255,255,255,0.12)',
-        borderRadius: '12px',
-        padding: '10px 14px',
+        background: 'rgba(10, 10, 18, 0.9)',
+        backdropFilter: 'blur(16px)',
+        border: '1px solid rgba(255, 255, 255, 0.15)',
+        borderRadius: '16px',
+        padding: '14px 18px',
         fontSize: '12px',
-        color: 'rgba(255,255,255,0.8)',
+        color: 'rgba(255, 255, 255, 0.85)',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+        width: '280px',
         pointerEvents: 'none',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '10px',
       }}
     >
-      <div style={{ fontWeight: 700, marginBottom: '8px', color: '#a78bfa' }}>Cairo Metro Lines</div>
-      {[1, 2, 3].map((line) => (
-        <div key={line} style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+      <div style={{ fontWeight: 700, fontSize: '13px', color: '#a78bfa', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span>🗺️</span> Map Legend
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div style={{ fontWeight: 600, fontSize: '11px', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          Transit Modes
+        </div>
+        
+        {/* Metro Line 1 */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span
             style={{
               width: '24px',
-              height: '4px',
-              borderRadius: '2px',
-              background: LINE_COLORS[line],
+              height: '5px',
+              borderRadius: '2.5px',
+              background: '#f97316',
               display: 'inline-block',
               flexShrink: 0,
+              boxShadow: '0 0 4px rgba(249,115,22,0.5)',
             }}
           />
-          <span>{LINE_NAMES[line]}</span>
+          <span>Metro Line 1</span>
         </div>
-      ))}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '7px' }}>
-        <span
-          style={{
-            width: '12px',
-            height: '12px',
-            borderRadius: '50%',
-            border: '2px solid #fff',
-            background: '#f97316',
-            display: 'inline-block',
-            flexShrink: 0,
-          }}
-        />
-        <span style={{ color: 'rgba(255,255,255,0.6)' }}>Interchange station</span>
+
+        {/* Metro Line 2 */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span
+            style={{
+              width: '24px',
+              height: '5px',
+              borderRadius: '2.5px',
+              background: '#a855f7',
+              display: 'inline-block',
+              flexShrink: 0,
+              boxShadow: '0 0 4px rgba(168,85,247,0.5)',
+            }}
+          />
+          <span>Metro Line 2</span>
+        </div>
+
+        {/* Metro Line 3 */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span
+            style={{
+              width: '24px',
+              height: '5px',
+              borderRadius: '2.5px',
+              background: '#3b82f6',
+              display: 'inline-block',
+              flexShrink: 0,
+              boxShadow: '0 0 4px rgba(59,130,246,0.5)',
+            }}
+          />
+          <span>Metro Line 3</span>
+        </div>
+
+        {/* Transit Bus */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span
+            style={{
+              width: '24px',
+              height: '5px',
+              borderRadius: '2.5px',
+              background: '#10b981',
+              display: 'inline-block',
+              flexShrink: 0,
+              boxShadow: '0 0 4px rgba(16,185,129,0.5)',
+            }}
+          />
+          <span>Cairo Bus / Minibus</span>
+        </div>
+
+        {/* Walking Path */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span
+            style={{
+              width: '24px',
+              height: '5px',
+              borderRadius: '2.5px',
+              background: 'repeating-linear-gradient(90deg, #22d3ee, #22d3ee 4px, transparent 4px, transparent 8px)',
+              display: 'inline-block',
+              flexShrink: 0,
+              boxShadow: '0 0 4px rgba(34,211,238,0.3)',
+            }}
+          />
+          <span style={{ color: '#22d3ee', fontWeight: 500 }}>Walking Connector</span>
+        </div>
       </div>
+
+      {showMetro && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '8px' }}>
+          <div style={{ fontWeight: 600, fontSize: '11px', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            Station Indicators
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span
+              style={{
+                width: '12px',
+                height: '12px',
+                borderRadius: '50%',
+                border: '2px solid #fff',
+                background: '#f97316',
+                display: 'inline-block',
+                flexShrink: 0,
+              }}
+            />
+            <span style={{ color: 'rgba(255,255,255,0.6)' }}>Interchange Station</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -469,6 +553,7 @@ export default function Map({
       zoom={11}
       style={{ height: '100%', width: '100%' }}
       zoomControl={false}
+      attributionControl={false}
     >
       <AutoPlacer />
       <TileLayer
@@ -493,10 +578,20 @@ export default function Map({
                   [seg.to.lat, seg.to.lng],
                 ]
           }
-          color={ROUTE_COLORS[seg.type] || '#6366f1'}
-          weight={seg.type === 'walking' ? 3 : 5}
+          color={
+            seg.type === 'metro'
+              ? (seg.name || '').toLowerCase().includes('line 1')
+                ? '#f97316'
+                : (seg.name || '').toLowerCase().includes('line 2')
+                ? '#a855f7'
+                : (seg.name || '').toLowerCase().includes('line 3')
+                ? '#3b82f6'
+                : '#6366f1'
+              : ROUTE_COLORS[seg.type] || '#6366f1'
+          }
+          weight={seg.type === 'walking' ? 4 : 5}
           opacity={0.85}
-          dashArray={seg.type === 'walking' ? '8, 8' : undefined}
+          dashArray={seg.type === 'walking' ? '6, 6' : undefined}
         />
       ))}
 
@@ -538,7 +633,7 @@ export default function Map({
 
       {/* Layer controls */}
       <MetroLayerControl showMetro={showMetro} onToggle={() => setShowMetro((v) => !v)} />
-      <MetroLegend visible={showMetro} />
+      <MapLegend showMetro={showMetro} />
     </MapContainer>
   );
 }

@@ -1,0 +1,5 @@
+# Python Spatial Preprocessing Pipeline Dependencies for Wadeny
+# Used by backend-data/process_data.py to ingest ESRI shapefiles, parse database attributes, and compute linear regression fare models.
+
+pyshp>=2.3.1
+dbfread>=2.0.7
